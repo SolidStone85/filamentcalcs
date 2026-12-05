@@ -379,7 +379,7 @@ export function Calculator() {
 
             <Link
               href={`/tools/filament-cost-calculator?${costLink}`}
-              className="flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground hover:opacity-90"
+              className="flex min-h-11 items-center justify-center fc-glow-strong rounded-lg bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
             >
               Price these grams with waste included
             </Link>

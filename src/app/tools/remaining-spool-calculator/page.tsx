@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { ToolEyebrow } from "@/components/shared/ToolEyebrow";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { RelatedContent } from "@/components/shared/RelatedContent";
@@ -92,6 +93,7 @@ export default function RemainingSpoolCalculatorPage() {
       />
 
       <header className="mb-6 max-w-3xl">
+        <ToolEyebrow slug="remaining-spool-calculator" />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl">
           <Highlight3D>Remaining Filament Calculator</Highlight3D>
         </h1>

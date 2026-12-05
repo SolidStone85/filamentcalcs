@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { ToolEyebrow } from "@/components/shared/ToolEyebrow";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { RelatedContent } from "@/components/shared/RelatedContent";
@@ -37,6 +38,7 @@ export default function PrintTimeEstimatorPage() {
     <div className="mx-auto max-w-6xl px-4 py-8 lg:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="mb-6 max-w-3xl">
+        <ToolEyebrow slug="print-time-estimator" />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl"><Highlight3D>3D Print Time Estimator</Highlight3D></h1>
         <p className="mt-2 text-muted-foreground">Get a rough duration from filament weight and an assumed average rate. Use the result for early planning, then check the sliced file for your actual model and settings.</p>
       </header>

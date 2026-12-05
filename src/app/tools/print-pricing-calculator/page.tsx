@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { ToolEyebrow } from "@/components/shared/ToolEyebrow";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { RelatedContent } from "@/components/shared/RelatedContent";
@@ -86,6 +87,7 @@ export default function PrintPricingCalculatorPage() {
       />
 
       <header className="mb-6 max-w-3xl">
+        <ToolEyebrow slug="print-pricing-calculator" />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl">
           <Highlight3D>3D Print Pricing Calculator</Highlight3D>
         </h1>

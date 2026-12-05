@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuideEyebrow } from "@/components/shared/GuideEyebrow";
 import { AuthorBio } from "@/components/shared/AuthorBio";
 import { AuthorByline } from "@/components/shared/AuthorByline";
 import { Highlight3D } from "@/components/shared/Highlight3D";
@@ -65,7 +66,7 @@ export default function GuidePage() {
     <article className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <header className="space-y-3">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">Guide · {guide.readMinutes} min read</p>
+        <GuideEyebrow guide={guide} />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl"><Highlight3D>3D printing a cosplay helmet: check the fit before you buy a bigger printer</Highlight3D></h1>
         <AuthorByline updatedLabel="Reviewed October 23, 2026 (UTC)" />
       </header>

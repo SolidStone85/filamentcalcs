@@ -32,7 +32,7 @@ export function ScrollProgress() {
         className="h-full origin-left bg-primary transition-[width] duration-75 ease-out"
         style={{
           width: `${progress * 100}%`,
-          boxShadow: "0 0 8px oklch(0.78 0.16 205 / 0.7)",
+          boxShadow: "0 0 8px color-mix(in oklch, var(--primary) 70%, transparent)",
         }}
       />
     </div>

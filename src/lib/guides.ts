@@ -1,8 +1,11 @@
 // Central registry of published guides. Used by the index page, sitemap,
 // and internal links between calculators and guides.
 
+import type { GuideCategoryId } from "@/lib/accents";
+
 export type Guide = {
   slug: string;
+  category: GuideCategoryId; // drives the colour-coded section on /guides
   title: string;
   shortTitle: string;
   description: string;
@@ -15,6 +18,7 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "how-to-start-3d-printing",
+    category: "start",
     title: "How to Start 3D Printing and Finish Your First Useful Print",
     shortTitle: "Your first useful print",
     description: "Learn how to start 3D printing, choose a first model, prepare it in a slicer, check costs and avoid the mistakes that can spoil a first print.",
@@ -23,6 +27,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "3d-printing-beginner-equipment",
+    category: "start",
     title: "What You Need for 3D Printing and How to Choose a First Printer",
     shortTitle: "Choose a beginner setup",
     description: "Build a sensible beginner 3D printing setup. Compare printer features, choose your first filament and separate essential tools from upgrades that can wait.",
@@ -31,6 +36,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "useful-3d-prints-save-money",
+    category: "cost",
     title: "Useful Things to 3D Print and When They Actually Save Money",
     shortTitle: "Useful prints and real costs",
     description: "Find practical 3D printing projects for your home and hobbies, then compare real costs with buying. Includes clear examples and sensible safety limits.",
@@ -39,6 +45,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "start-3d-printing-business",
+    category: "cost",
     title: "Starting a 3D Printing Business With Products People Need",
     shortTitle: "Test a printing business idea",
     description: "Explore practical 3D printing business ideas, test demand before expanding and price work properly. Includes licensing, marketplace rules and a founder example.",
@@ -47,6 +54,7 @@ export const GUIDES: Guide[] = [
   },
   {
     "slug": "3d-print-cosplay-helmet-size-cost",
+    category: "projects",
     "title": "3D Printing a Cosplay Helmet: Size, Splits and Real Cost",
     "shortTitle": "Cosplay helmet fit and cost",
     "description": "Plan a 3D printed cosplay helmet: check head and printer fit, compare whole versus split prints, and budget filament, finishing and reprints.",
@@ -64,6 +72,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "3d-printing-cost-breakdown",
+    category: "cost",
     title: "How much does it really cost to 3D print? Full breakdown for 2026",
     shortTitle: "True cost of a 3D print",
     description:
@@ -78,6 +87,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "pla-vs-petg-vs-abs-vs-tpu",
+    category: "filament",
     title: "PLA vs PETG vs ABS vs TPU: real use cases and which to pick",
     shortTitle: "Pick the right filament",
     description:
@@ -88,6 +98,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "why-3d-prints-fail",
+    category: "fixes",
     title: "Why Do 3D Prints Fail? 12 Checks by Symptom",
     shortTitle: "Print failure fixes",
     description:
@@ -99,6 +110,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "3d-printer-electricity-usage",
+    category: "cost",
     title: "3D Printer Electricity Cost: Watts, kWh and Examples",
     shortTitle: "3D printer electricity use",
     description:
@@ -113,6 +125,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "3d-print-time-expectations",
+    category: "projects",
     title: "How Long Does a 3D Print Take? Estimates and Worked Examples",
     shortTitle: "How long prints take",
     description:
@@ -124,6 +137,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "fit-and-clearance-3d-printed-parts",
+    category: "projects",
     title: "Fit and Clearance for 3D-Printed Parts",
     shortTitle: "Fit and clearance",
     description: "Learn what clearance, accuracy, press fits and snap fits mean, compare sourced starting points, and plan a small test print for your own printer.",
@@ -134,6 +148,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "best-3d-printer-under-300",
+    category: "start",
     title: "3D Printers Under $300: A1 mini vs A1",
     shortTitle: "Printers on a $300 budget",
     description:
@@ -149,6 +164,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "multi-color-printing-ams-worth-it",
+    category: "multicolor",
     title: "Is multi-color 3D printing actually worth it? The real math on AMS purge waste",
     shortTitle: "Multi-color AMS economics",
     description:
@@ -163,6 +179,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-dry-filament",
+    category: "filament",
     title: "How to dry filament: 5 methods compared, with temperatures and times",
     shortTitle: "How to dry filament",
     description:
@@ -178,6 +195,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "slicer-settings-that-waste-filament",
+    category: "cost",
     title: "Slicer settings that secretly waste filament (fix these first)",
     shortTitle: "Slicer settings that waste filament",
     description:
@@ -200,3 +218,4 @@ export const BEGINNER_GUIDE_SLUGS = [
   "how-to-start-3d-printing", "3d-printing-beginner-equipment",
   "useful-3d-prints-save-money", "start-3d-printing-business",
 ] as const;
+

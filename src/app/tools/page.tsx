@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { toolAccent } from "@/lib/accents";
 import { SITE, TOOLS } from "@/lib/tools";
 
 const TITLE = "All 3D printing calculators on filamentcalcs.com";
@@ -155,7 +156,7 @@ export default function ToolsIndexPage() {
           const details = TOOL_DETAILS[tool.slug];
           const Icon = TOOL_ICONS[tool.slug];
           return (
-            <Card key={tool.slug} className="glass-card">
+            <Card key={tool.slug} data-accent={toolAccent(tool.slug)} className="glass-card fc-card-lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-lg">
                   {Icon && (

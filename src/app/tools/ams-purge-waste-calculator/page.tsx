@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { ToolEyebrow } from "@/components/shared/ToolEyebrow";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { RelatedContent } from "@/components/shared/RelatedContent";
@@ -38,6 +39,7 @@ export default function AmsPurgeWastePage() {
     <div className="mx-auto max-w-6xl px-4 py-8 lg:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="mb-6 max-w-3xl">
+        <ToolEyebrow slug="ams-purge-waste-calculator" />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl"><Highlight3D>AMS Purge Waste Calculator</Highlight3D></h1>
         <p className="mt-2 text-muted-foreground">See what your multi-color print consumes, what gets discarded and what the material costs. Start with your slicer&apos;s grams, or make a custom estimate from your own average per swap.</p>
       </header>

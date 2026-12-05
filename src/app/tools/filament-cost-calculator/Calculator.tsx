@@ -365,7 +365,7 @@ export function Calculator() {
               </span>
             </div>
 
-            <Link href={`/tools/print-pricing-calculator?${new URLSearchParams({ m: String(result.cost), c: state.currency })}`} className="flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground hover:opacity-90">Use this in print pricing</Link>
+            <Link href={`/tools/print-pricing-calculator?${new URLSearchParams({ m: String(result.cost), c: state.currency })}`} className="flex min-h-11 items-center justify-center fc-glow-strong rounded-lg bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground">Use this in print pricing</Link>
 
             <FormulaBreakdown
               formula="cost = (grams ÷ 1000) × price_per_kg × (1 + waste_factor)"

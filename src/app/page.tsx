@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+
+import { GuideTile } from "@/components/shared/GuideTile";
+import { QuickCost } from "@/components/shared/QuickCost";
+import { ToolTile } from "@/components/shared/ToolTile";
+import { buttonVariants } from "@/components/ui/button";
+import { GUIDE_CATEGORIES } from "@/lib/accents";
 
 import { ORGANIZATION_JSONLD } from "@/lib/author";
 import { GUIDES, BEGINNER_GUIDE_SLUGS } from "@/lib/guides";
@@ -50,43 +55,39 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 lg:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="flex items-center justify-between gap-8">
-        <div className="max-w-3xl">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            A little math. A better <span className="text-3d">3D</span> <span className="text-primary">print.</span>
+      <header className="flex items-center justify-between gap-10">
+        <div className="max-w-2xl flex-1">
+          <p className="fc-chip">Free · No sign-up · Runs in your browser</p>
+          <h1 className="mt-4 text-[2.1rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            A little math. <br className="hidden sm:block" />A better <span className="text-3d">3D</span> <span className="text-primary">print.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
+          <p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-muted-foreground sm:mt-4 sm:text-base">
             Work out print costs, set a price and check your remaining filament.
             Ten free calculators, ready when you are. No sign-up.
           </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
+            <Link href="/tools/filament-cost-calculator" className={buttonVariants({ size: "lg", className: "h-11 px-5 text-[0.95rem]" })}>
+              Filament cost calculator <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link href="/tools" className={buttonVariants({ variant: "outline", size: "lg", className: "hidden h-11 px-5 text-[0.95rem] sm:inline-flex" })}>
+              All ten calculators
+            </Link>
+          </div>
         </div>
-        <Image
-          src="/images/printer-illustration.png"
-          alt=""
-          width={160}
-          height={160}
-          sizes="160px"
-          className="hidden size-40 shrink-0 rounded-2xl border border-border md:block"
-        />
+        <QuickCost className="hidden w-[22rem] shrink-0 lg:block" />
       </header>
 
-      <section aria-label="Choose a calculator" className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-3 lg:gap-8">
+      <section aria-label="Choose a calculator" className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-3 lg:gap-6">
         {TOOL_GROUPS.map((group) => (
           <div key={group.title}>
             <h2 className="text-lg font-semibold tracking-tight">{group.title}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{group.description}</p>
-            <ul className="mt-4 divide-y divide-border border-y border-border">
+            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{group.description}</p>
+            <ul className="mt-4 grid gap-3">
               {group.slugs.map((slug) => {
                 const tool = TOOLS.find((item) => item.slug === slug)!;
                 return (
                   <li key={slug}>
-                    <Link href={`/tools/${slug}`} className="group flex min-h-24 items-start gap-3 rounded-md px-2 py-4 transition-colors hover:bg-muted/70">
-                      <div className="flex-1">
-                        <span className="font-medium text-primary group-hover:underline group-hover:underline-offset-4">{tool.shortTitle}</span>
-                        <p className="mt-1 text-sm leading-6 text-muted-foreground">{tool.description}</p>
-                      </div>
-                      <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    </Link>
+                    <ToolTile tool={tool} className="h-full" />
                   </li>
                 );
               })}
@@ -109,34 +110,39 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section className="mt-14" aria-labelledby="beginner-guidance">
+      <section className="mt-16" aria-labelledby="guides-by-topic">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="guides-by-topic" className="text-2xl font-semibold tracking-tight">Guides for the problem in front of you</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">Each section has its own colour. Every guide ends at the calculator that finishes the job.</p>
+          </div>
+          <Link href="/guides" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">All guides</Link>
+        </div>
+        <ul className="mt-5 flex flex-wrap gap-2.5">
+          {GUIDE_CATEGORIES.map((category) => (
+            <li key={category.id} data-accent={category.accent}>
+              <Link href={`/guides#${category.id}`} className="fc-chip fc-glow-soft min-h-9 px-3.5 text-[0.72rem]">{category.title}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10" aria-labelledby="beginner-guidance">
         <h2 id="beginner-guidance" className="text-xl font-semibold tracking-tight">From your first print to a useful project</h2>
         <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">Start with a small job, choose equipment for what you need, and work out the real costs before buying more.</p>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {BEGINNER_GUIDE_SLUGS.map((slug, index) => {
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {BEGINNER_GUIDE_SLUGS.map((slug) => {
             const guide = GUIDES.find((item) => item.slug === slug)!;
-            return <article key={slug} className="border-t border-border pt-4">
-              <p className="mb-2 text-xs text-muted-foreground">{index + 1} · {guide.readMinutes} min read</p>
-              <h3 className="font-medium leading-6"><Link href={`/guides/${slug}`} className="text-primary underline underline-offset-4">{guide.shortTitle}</Link></h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{guide.description}</p>
-            </article>;
+            return <GuideTile key={slug} guide={guide} compact />;
           })}
         </div>
       </section>
 
-      <section className="mt-14">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-xl font-semibold tracking-tight">A bit more guidance</h2>
-          <Link href="/guides" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">All guides</Link>
-        </div>
-        <div className="mt-4 grid gap-6 sm:grid-cols-3">
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold tracking-tight">A bit more guidance</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {guides.map((guide) => (
-            <article key={guide.slug} className="border-t border-border pt-4">
-              <h3 className="font-medium leading-6">
-                <Link href={`/guides/${guide.slug}`} className="hover:text-primary hover:underline hover:underline-offset-4">{guide.title}</Link>
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{guide.description}</p>
-            </article>
+            <GuideTile key={guide.slug} guide={guide} />
           ))}
         </div>
       </section>
