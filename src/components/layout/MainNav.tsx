@@ -12,6 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { toolAccent } from "@/lib/accents";
 import { TOOLS } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
@@ -56,6 +57,7 @@ export function MainNav() {
                   key={tool.slug}
                   render={<Link href={`/tools/${tool.slug}`} />}
                 >
+                  <span aria-hidden="true" data-accent={toolAccent(tool.slug)} className="size-2 shrink-0 rounded-full bg-primary" />
                   {tool.shortTitle}
                 </DropdownMenuItem>
               ) : (
@@ -116,6 +118,7 @@ export function MainNav() {
                     />
                   }
                 >
+                  <span aria-hidden="true" data-accent={toolAccent(tool.slug)} className="size-2 shrink-0 rounded-full bg-primary" />
                   {tool.shortTitle}
                 </DropdownMenuItem>
               );

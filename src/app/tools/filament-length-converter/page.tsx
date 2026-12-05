@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { CalculatorFallback } from "@/components/shared/CalculatorFallback";
 import { ToolEyebrow } from "@/components/shared/ToolEyebrow";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { Highlight3D } from "@/components/shared/Highlight3D";
@@ -91,7 +92,7 @@ export default function FilamentLengthConverterPage() {
         </p>
       </header>
 
-      <Suspense fallback={<div className="h-[400px]" />}>
+      <Suspense fallback={<CalculatorFallback slug="filament-length-converter" />}>
         <Calculator />
       </Suspense>
 

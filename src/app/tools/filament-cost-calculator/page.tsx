@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { CalculatorFallback } from "@/components/shared/CalculatorFallback";
 import { ToolEyebrow } from "@/components/shared/ToolEyebrow";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
@@ -99,7 +100,7 @@ export default function FilamentCostCalculatorPage() {
 
       <AdSlot slot="top" className="mb-6" />
 
-      <Suspense fallback={<div className="h-[400px]" />}>
+      <Suspense fallback={<CalculatorFallback slug="filament-cost-calculator" />}>
         <Calculator />
       </Suspense>
 

@@ -55,26 +55,26 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 lg:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="flex items-center justify-between gap-10">
+      <header className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="max-w-2xl flex-1">
           <p className="fc-chip">Free · No sign-up · Runs in your browser</p>
           <h1 className="mt-4 text-[2.1rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
-            A little math. <br className="hidden sm:block" />A better <span className="text-3d">3D</span> <span className="text-primary">print.</span>
+            A little math. <br />A better <span className="text-3d">3D</span> <span className="text-primary">print.</span>
           </h1>
           <p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-muted-foreground sm:mt-4 sm:text-base">
             Work out print costs, set a price and check your remaining filament.
-            Ten free calculators, ready when you are. No sign-up.
+            <span className="hidden sm:inline"> Ten free calculators, ready when you are. No sign-up.</span>
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
             <Link href="/tools/filament-cost-calculator" className={buttonVariants({ size: "lg", className: "h-11 px-5 text-[0.95rem]" })}>
               Filament cost calculator <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-            <Link href="/tools" className={buttonVariants({ variant: "outline", size: "lg", className: "hidden h-11 px-5 text-[0.95rem] sm:inline-flex" })}>
+            <Link href="/tools" className={buttonVariants({ variant: "outline", size: "lg", className: "h-11 px-5 text-[0.95rem] max-sm:hidden" })}>
               All ten calculators
             </Link>
           </div>
         </div>
-        <QuickCost className="hidden w-[22rem] shrink-0 lg:block" />
+        <QuickCost className="w-full shrink-0 sm:max-w-md lg:w-[22rem]" />
       </header>
 
       <section aria-label="Choose a calculator" className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-3 lg:gap-6">
@@ -110,7 +110,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section className="mt-16" aria-labeledby="guides-by-topic">
+      <section className="mt-16" aria-labelledby="guides-by-topic">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="guides-by-topic" className="text-2xl font-semibold tracking-tight">Guides for the problem in front of you</h2>
@@ -127,7 +127,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="mt-10" aria-labeledby="beginner-guidance">
+      <section className="mt-10" aria-labelledby="beginner-guidance">
         <h2 id="beginner-guidance" className="text-xl font-semibold tracking-tight">From your first print to a useful project</h2>
         <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">Start with a small job, choose equipment for what you need, and work out the real costs before buying more.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -29,7 +29,7 @@ export function AffiliatePicks({ pagePath, className }: Props) {
   return (
     <aside
       aria-label="Related Amazon product picks"
-      className={cn("rounded-lg border bg-muted/20 p-4", className)}
+      className={cn("rounded-xl border bg-muted/20 p-4 sm:p-5", className)}
     >
       <div className="mb-4 space-y-1">
         <p className="text-xs font-medium uppercase text-muted-foreground">
@@ -48,7 +48,7 @@ export function AffiliatePicks({ pagePath, className }: Props) {
             rel="sponsored nofollow noopener noreferrer"
             className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            <Card className="glass-card h-full transition-colors duration-150 hover:border-primary/45">
+            <Card className="glass-card fc-card-lift h-full hover:border-primary/45">
               <CardHeader>
                 <p className="text-xs font-medium uppercase text-muted-foreground">
                   {product.eyebrow}
