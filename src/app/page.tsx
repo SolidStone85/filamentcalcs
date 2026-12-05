@@ -110,11 +110,11 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section className="mt-16" aria-labelledby="guides-by-topic">
+      <section className="mt-16" aria-labeledby="guides-by-topic">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="guides-by-topic" className="text-2xl font-semibold tracking-tight">Guides for the problem in front of you</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">Each section has its own colour. Every guide ends at the calculator that finishes the job.</p>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">Each section has its own color. Every guide ends at the calculator that finishes the job.</p>
           </div>
           <Link href="/guides" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">All guides</Link>
         </div>
@@ -127,7 +127,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="mt-10" aria-labelledby="beginner-guidance">
+      <section className="mt-10" aria-labeledby="beginner-guidance">
         <h2 id="beginner-guidance" className="text-xl font-semibold tracking-tight">From your first print to a useful project</h2>
         <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">Start with a small job, choose equipment for what you need, and work out the real costs before buying more.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

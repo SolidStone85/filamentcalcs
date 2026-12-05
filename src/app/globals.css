@@ -548,13 +548,6 @@ a.text-primary:hover {
   transform: translateY(1px) scale(0.97);
   transition-duration: 45ms;
 }
-[data-page-accent] button[aria-pressed="true"] {
-  border-color: var(--primary);
-  background-color: color-mix(in oklch, var(--primary) 14%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary) 30%, transparent),
-    0 6px 14px -10px var(--primary);
-}
-
 /* The headline number lights up in the tool's colour and settles in softly
    each time the value changes. */
 .dark .fc-result-value {
@@ -578,8 +571,7 @@ a.text-primary:hover {
 [data-page-accent] article h2 {
   scroll-margin-top: 6rem;
 }
-[data-page-accent] article > div > h2::before,
-[data-page-accent] article > section > h2::before {
+[data-page-accent] article > div:not(.fc-guide-body) > h2::before {
   content: "";
   display: block;
   width: 1.75rem;
@@ -636,4 +628,77 @@ a.text-primary:hover {
   [data-page-accent] button[aria-pressed]:active {
     transform: none;
   }
+}
+
+/* ---- Body of the problem-led guides (GuideShell) ---- */
+.fc-guide-body > h2 {
+  padding-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+.fc-guide-body > h2::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  margin-bottom: 0.6rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+}
+.fc-guide-body > h3 {
+  padding-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.fc-guide-body > ol,
+.fc-guide-body > ul {
+  padding-left: 1.25rem;
+}
+.fc-guide-body > ol {
+  list-style: decimal;
+}
+.fc-guide-body > ul {
+  list-style: disc;
+}
+.fc-guide-body > ol > li,
+.fc-guide-body > ul > li {
+  margin-top: 0.6rem;
+}
+.fc-guide-body li::marker {
+  color: var(--primary);
+  font-weight: 600;
+}
+.fc-guide-body p a,
+.fc-guide-body li a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklch, var(--primary) 70%, transparent);
+}
+.fc-guide-body p a:hover,
+.fc-guide-body li a:hover {
+  color: var(--primary);
+}
+.fc-guide-body table {
+  width: 100%;
+  font-size: 0.78rem;
+  line-height: 1.4rem;
+}
+.fc-guide-body th,
+.fc-guide-body td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.fc-guide-body thead {
+  background-color: color-mix(in oklch, var(--primary) 9%, var(--muted));
+}
+.fc-guide-body tbody tr {
+  border-top: 1px solid var(--border);
+}
+.fc-guide-body td.num,
+.fc-guide-body th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }

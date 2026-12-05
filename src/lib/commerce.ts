@@ -142,6 +142,20 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
     reason: "This listing includes 0.4 mm cleaning needles. Match your nozzle bore and follow the hotend maker's cleaning procedure; it is not universal.",
     url: "https://www.amazon.com/Printer-Nozzle-Cleaning-Kit-Alternative/dp/B0797XV8ZK",
   },
+  "isopropyl-alcohol": {
+    id: "isopropyl-alcohol",
+    title: "Isopropyl alcohol, 90% or stronger",
+    eyebrow: "Plate cleaning",
+    reason: "Prusa's surface-preparation guide specifies isopropyl alcohol at 90% or stronger on a cold sheet. Check your own plate maker's cleaning instructions first; some coatings have different rules.",
+    url: "https://www.amazon.com/s?k=isopropyl+alcohol+99%25",
+  },
+  "pva-glue-stick": {
+    id: "pva-glue-stick",
+    title: "Washable PVA glue stick",
+    eyebrow: "Adhesion or release layer",
+    reason: "A plain PVA glue stick is the separation layer Prusa describes for materials such as PETG on smooth PEI. Some plate makers require their own glue, so check before using it on a coated plate.",
+    url: "https://www.amazon.com/s?k=washable+PVA+glue+stick",
+  },
   "pei-build-plate": {
     id: "pei-build-plate",
     title: "Textured PEI build plate",
@@ -152,6 +166,12 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
 };
 
 export const AFFILIATE_PICKS: Record<string, string[]> = {
+  "/guides/3d-print-not-sticking-to-bed": ["isopropyl-alcohol", "pva-glue-stick", "pei-build-plate"],
+  "/guides/petg-stringing-blobs-sticking": ["sunlu-s4", "pva-glue-stick", "filament-storage-bags"],
+  "/guides/filament-ran-out-mid-print": ["digital-scale", "filament-storage-bags"],
+  "/guides/how-long-does-1kg-filament-last": ["digital-scale", "overture-pla", "petg-filament"],
+  "/guides/reduce-ams-purge-waste": ["digital-scale", "ams-purge-bucket"],
+  "/guides/how-much-to-charge-for-3d-prints": ["digital-scale", "kill-a-watt"],
   "/guides/how-to-start-3d-printing": ["overture-pla"],
   "/guides/3d-printing-beginner-equipment": ["overture-pla", "digital-scale", "filament-storage-bags"],
   "/guides/useful-3d-prints-save-money": ["digital-calipers", "digital-scale"],
@@ -239,6 +259,54 @@ export const AFFILIATE_PICKS: Record<string, string[]> = {
 };
 
 export const RELATED_CONTENT: { path: string; links: RelatedLink[] }[] = [
+  {
+    path: "/guides/3d-print-not-sticking-to-bed",
+    links: [
+      related("/tools/failure-rate-calculator", "Track failed first layers", "See whether a fix actually lowers your failure rate."),
+      related("/guides/petg-stringing-blobs-sticking", "PETG problems", "PETG has its own sticking and stringing rules."),
+      related("/guides/why-3d-prints-fail", "Twelve checks by symptom", "Warping, stringing, clogs and the rest."),
+    ],
+  },
+  {
+    path: "/guides/petg-stringing-blobs-sticking",
+    links: [
+      related("/guides/how-to-dry-filament", "Dry filament properly", "Maker drying settings and dryer limits."),
+      related("/tools/material-comparison", "Compare materials", "PETG beside PLA, ABS and ASA on heat and strength."),
+      related("/guides/3d-print-not-sticking-to-bed", "First-layer checks", "The adhesion checklist for any material."),
+    ],
+  },
+  {
+    path: "/guides/filament-ran-out-mid-print",
+    links: [
+      related("/tools/remaining-spool-calculator", "Weigh what is left", "Scale weight minus the empty spool."),
+      related("/tools/enough-filament-calculator", "Check it against the job", "Compare remaining grams with the sliced total."),
+      related("/guides/how-long-does-1kg-filament-last", "How long 1 kg lasts", "Meters, prints and hours per spool."),
+    ],
+  },
+  {
+    path: "/guides/how-long-does-1kg-filament-last",
+    links: [
+      related("/tools/filament-length-converter", "Grams to meters", "Use your product's own density."),
+      related("/tools/filament-cost-calculator", "Cost per print", "Turn grams into money."),
+      related("/guides/filament-ran-out-mid-print", "Will the spool finish?", "Check a partly used spool before a long job."),
+    ],
+  },
+  {
+    path: "/guides/reduce-ams-purge-waste",
+    links: [
+      related("/tools/ams-purge-waste-calculator", "Measure your purge", "Separate model, flush, supports and tower."),
+      related("/guides/multi-color-printing-ams-worth-it", "Is multi-color worth it?", "The cost side of the same question."),
+      related("/guides/slicer-settings-that-waste-filament", "Other slicer waste", "Infill, supports and brims add up too."),
+    ],
+  },
+  {
+    path: "/guides/how-much-to-charge-for-3d-prints",
+    links: [
+      related("/tools/print-pricing-calculator", "Build the price", "Floor, labor, markup and margin in one place."),
+      related("/guides/start-3d-printing-business", "Test a business idea", "Licensing, marketplace rules and demand."),
+      related("/guides/3d-printing-cost-breakdown", "Every cost line", "What goes into the floor price."),
+    ],
+  },
   {
     path: "/guides/how-to-start-3d-printing",
     links: [
