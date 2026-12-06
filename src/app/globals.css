@@ -632,6 +632,7 @@ a.text-primary:hover {
 
 /* ---- Body of the problem-led guides (GuideShell) ---- */
 .fc-guide-body > h2 {
+  scroll-margin-top: 5.5rem;
   padding-top: 1rem;
   font-size: 1.25rem;
   font-weight: 600;

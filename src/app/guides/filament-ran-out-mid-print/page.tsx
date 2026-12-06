@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { ForumVoices } from "@/components/shared/ForumVoices";
 import { GuideArt } from "@/components/shared/GuideArt";
-import { GuideShell, type GuideFaq } from "@/components/shared/GuideShell";
+import { GuideShell, type GuideFaq, type GuideSection } from "@/components/shared/GuideShell";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { ToolCallout } from "@/components/shared/ToolCallout";
 import { beginnerGuideMetadata } from "@/lib/beginnerGuides";
@@ -26,6 +26,14 @@ const SOURCES: Source[] = [
   { label: "Prusa Knowledge Base: Filament runout", url: PRUSA_RUNOUT, checked: CHECKED },
   { label: "Bambu Lab Wiki: AMS function introduction", url: BAMBU_AMS, checked: CHECKED },
   { label: "Prusa Forum: Silly question re remaining filament on roll before printing?", url: PRUSA_THREAD, checked: CHECKED },
+];
+
+const CONTENTS: GuideSection[] = [
+  { id: "what-the-printer-does", label: "What the printer does" },
+  { id: "if-it-just-happened", label: "If it just happened" },
+  { id: "check-before-a-long-print", label: "Check before a long print" },
+  { id: "when-the-spool-is-short", label: "When the spool is short" },
+  { id: "a-simple-habit", label: "A simple habit" },
 ];
 
 const FAQ: GuideFaq[] = [
@@ -58,6 +66,7 @@ export default function GuidePage() {
         "Before a long print, weigh the spool, subtract the empty spool weight and compare the result with the slicer's filament estimate.",
         "Keep a buffer. Polymaker suggests at least 20 grams, because empty spool weights vary.",
       ]}
+      contents={CONTENTS}
       faq={FAQ}
       sources={SOURCES}
       art={<GuideArt kind="runout" caption="The check that prevents most runouts: what the print needs against what the spool holds. Illustration." />}
@@ -94,7 +103,7 @@ export default function GuidePage() {
         ]}
       />
 
-      <h2>What the printer does when the spool runs out</h2>
+      <h2 id="what-the-printer-does">What the printer does when the spool runs out</h2>
       <p>
         It depends on one part: the filament runout sensor. Prusa&apos;s{" "}
         <a href={PRUSA_RUNOUT} rel="noopener noreferrer" target="_blank">runout article</a>{" "}
@@ -117,7 +126,7 @@ export default function GuidePage() {
         turns a runout into a non-event.
       </p>
 
-      <h2>If it has just happened</h2>
+      <h2 id="if-it-just-happened">If it has just happened</h2>
       <ol>
         <li>
           If the printer has paused, leave the print where it is. Load a
@@ -140,7 +149,7 @@ export default function GuidePage() {
         </li>
       </ol>
 
-      <h2>The check to run before every long print</h2>
+      <h2 id="check-before-a-long-print">The check to run before every long print</h2>
       <p>
         Polymaker&apos;s method is three steps. Read the filament the print
         needs from your slicer. Weigh the spool you plan to use and subtract
@@ -172,7 +181,7 @@ export default function GuidePage() {
         site has sources for.
       </p>
 
-      <h2>When the spool is short: three options</h2>
+      <h2 id="when-the-spool-is-short">When the spool is short: three options</h2>
       <h3>Plan the swap</h3>
       <p>
         If you have a second spool of the same filament, you do not need to
@@ -195,7 +204,7 @@ export default function GuidePage() {
         marker so you do not have to weigh it again.
       </p>
 
-      <h2>A habit that removes the guesswork</h2>
+      <h2 id="a-simple-habit">A habit that removes the guesswork</h2>
       <p>
         One Prusa forum user&apos;s routine is to weigh each new roll and log
         it in a spreadsheet. A lighter version works too: weigh the spool

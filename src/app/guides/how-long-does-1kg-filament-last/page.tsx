@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { GuideArt } from "@/components/shared/GuideArt";
-import { GuideShell, type GuideFaq } from "@/components/shared/GuideShell";
+import { GuideShell, type GuideFaq, type GuideSection } from "@/components/shared/GuideShell";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { ToolCallout } from "@/components/shared/ToolCallout";
 import { beginnerGuideMetadata } from "@/lib/beginnerGuides";
@@ -43,6 +43,14 @@ const RATES = PRINTER_PRESETS.filter((preset) => preset.id !== "custom");
 
 const round = (value: number) => Math.round(value).toLocaleString("en-US");
 
+const CONTENTS: GuideSection[] = [
+  { id: "in-meters", label: "In meters" },
+  { id: "in-prints", label: "In prints" },
+  { id: "in-hours", label: "In hours" },
+  { id: "what-uses-up-a-spool", label: "What uses up a spool" },
+  { id: "cost-per-print", label: "Cost per print" },
+];
+
 const FAQ: GuideFaq[] = [
   {
     q: "How many meters are in a 1 kg spool of PLA?",
@@ -75,6 +83,7 @@ export default function GuidePage() {
         "In hours, it depends on how fast your printer lays plastic down. The table below shows the arithmetic for four assumed rates.",
         "Supports, purge, failed prints and the last few grams you cannot use all come out of the same kilogram.",
       ]}
+      contents={CONTENTS}
       faq={FAQ}
       sources={sources}
       art={<GuideArt kind="spool-length" caption="Length comes from weight, density and diameter. Illustration with a calculated figure." />}
@@ -88,7 +97,7 @@ export default function GuidePage() {
         know one number from your slicer.
       </p>
 
-      <h2>In meters</h2>
+      <h2 id="in-meters">In meters</h2>
       <p>
         Filament is a long cylinder, so its length comes from weight, density
         and diameter. The table uses the density on each maker&apos;s
@@ -130,7 +139,7 @@ export default function GuidePage() {
         material and diameter.
       </ToolCallout>
 
-      <h2>In prints</h2>
+      <h2 id="in-prints">In prints</h2>
       <p>
         Your slicer shows the filament each job uses in grams. Divide 1,000
         by that number. This is the count if every gram went into finished
@@ -160,7 +169,7 @@ export default function GuidePage() {
         spool even though they end up in the bin.
       </p>
 
-      <h2>In hours of printing</h2>
+      <h2 id="in-hours">In hours of printing</h2>
       <p>
         A printer turns filament into parts at some average rate in grams per
         hour. That rate depends on the printer, the nozzle, the material and
@@ -195,25 +204,25 @@ export default function GuidePage() {
         spool for a year.
       </p>
 
-      <h2>What quietly uses up a spool</h2>
+      <h2 id="what-uses-up-a-spool">What quietly uses up a spool</h2>
       <ul>
         <li>
-          <strong>Failed prints.</strong> A failure late in a long job can
+          <strong>Failed prints.</strong>{" "}A failure late in a long job can
           take a large share of a spool with it. Tracking your failure rate
           shows how much.
         </li>
         <li>
-          <strong>Supports, brims and skirts.</strong> They are in the
+          <strong>Supports, brims and skirts.</strong>{" "}They are in the
           slicer&apos;s total. Orientation changes how much support a model
           needs.
         </li>
         <li>
-          <strong>Purge on multi-color prints.</strong> Every color change
+          <strong>Purge on multi-color prints.</strong>{" "}Every color change
           flushes filament. On small models with many changes, the flush can
           outweigh the part.
         </li>
         <li>
-          <strong>The tail of the spool.</strong> The last few grams are
+          <strong>The tail of the spool.</strong>{" "}The last few grams are
           often not enough for the next job, so they sit on the shelf.
         </li>
       </ul>
@@ -222,7 +231,7 @@ export default function GuidePage() {
         covers it.
       </ToolCallout>
 
-      <h2>What a kilogram costs per print</h2>
+      <h2 id="cost-per-print">What a kilogram costs per print</h2>
       <p>
         Once you know grams per print, cost follows the same way: the spool
         price divided by 1,000, times the grams. A 50 g part from a $20

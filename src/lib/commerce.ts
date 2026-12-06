@@ -118,8 +118,8 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
     id: "digital-calipers",
     title: "6 inch digital calipers",
     eyebrow: "Part measuring",
-    reason: "Useful for calibration cubes, tolerances, and quick dimensional checks.",
-    url: "https://www.amazon.com/YKLSXKC-Electronic-Conversion-Woodworking-Processing/dp/B08T866LYW",
+    reason: "Useful for calibration cubes, tolerances, and quick dimensional checks. Compare stated accuracy, a metal body and whether a battery is included.",
+    url: "https://www.amazon.com/s?k=6+inch+digital+calipers+stainless+steel",
   },
   "kill-a-watt": {
     id: "kill-a-watt",
@@ -163,9 +163,104 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
     reason: "Match the printer, plate dimensions and material/surface pairing. Follow the maker's instructions; a plate does not fix every adhesion problem.",
     url: "https://www.amazon.com/s?k=textured+PEI+build+plate+3D+printer",
   },
+  "anycubic-kobra-x": {
+    id: "anycubic-kobra-x",
+    title: "Anycubic Kobra X",
+    eyebrow: "Budget four-color printer",
+    reason: "A 260 mm open-frame printer with four-color printing built in. Compare the delivered price with Anycubic's own store and check which bundle the listing is.",
+    url: "https://www.amazon.com/s?k=Anycubic+Kobra+X+3D+printer",
+  },
+  "creality-sparkx-i7": {
+    id: "creality-sparkx-i7",
+    title: "Creality SPARKX i7 Color Combo",
+    eyebrow: "Beginner four-color printer",
+    reason: "Tom's Hardware's beginner pick. Check that the listing is the Color Combo with the CFS Lite unit, not the printer alone.",
+    url: "https://www.amazon.com/s?k=Creality+SPARKX+i7+3D+printer",
+  },
+  "elegoo-centauri-2-combo": {
+    id: "elegoo-centauri-2-combo",
+    title: "Elegoo Centauri 2 Combo",
+    eyebrow: "Budget Core XY printer",
+    reason: "Open-frame Core XY with four-color printing. It has no camera, lighting or enclosure; check stock and the ship date before ordering.",
+    url: "https://www.amazon.com/s?k=Elegoo+Centauri+2+Combo+3D+printer",
+  },
+  "bambu-x2d": {
+    id: "bambu-x2d",
+    title: "Bambu Lab X2D",
+    eyebrow: "Mid-range all-rounder",
+    reason: "Enclosed dual-nozzle printer with a heated chamber. The standalone printer and the Combo with AMS 2 Pro are different purchases.",
+    url: "https://www.amazon.com/s?k=Bambu+Lab+X2D+3D+printer",
+  },
+  "qidi-plus5": {
+    id: "qidi-plus5",
+    title: "QIDI Plus5",
+    eyebrow: "Large enclosed printer",
+    reason: "A 320 mm bed with a heated chamber for ABS, ASA and nylon. Single color as supplied; confirm the multi-spool box works with it before paying for one.",
+    url: "https://www.amazon.com/s?k=QIDI+Plus5+3D+printer",
+  },
+  "snapmaker-u1": {
+    id: "snapmaker-u1",
+    title: "Snapmaker U1",
+    eyebrow: "Four-toolhead color printer",
+    reason: "A tool changer with four toolheads, built to cut purge waste on color prints. The top cover is a separate purchase.",
+    url: "https://www.amazon.com/s?k=Snapmaker+U1+3D+printer",
+  },
+  "elegoo-pla-plus": {
+    id: "elegoo-pla-plus",
+    title: "Elegoo PLA Plus, 1.75 mm",
+    eyebrow: "Budget PLA",
+    reason: "Tom's Hardware's budget PLA pick on Amazon. Confirm 1.75 mm, a 1 kg net weight and the spool type if you feed from a multi-spool unit.",
+    url: "https://www.amazon.com/s?k=Elegoo+PLA+Plus+filament+1.75mm+1kg",
+  },
+  "polymaker-polylite-petg": {
+    id: "polymaker-polylite-petg",
+    title: "Polymaker PolyLite PETG, 1.75 mm",
+    eyebrow: "Budget PETG",
+    reason: "Tom's Hardware's budget PETG pick on Amazon. Keep it sealed between prints; PETG takes on moisture.",
+    url: "https://www.amazon.com/s?k=Polymaker+PolyLite+PETG+1.75mm+1kg",
+  },
+  "flush-cutters": {
+    id: "flush-cutters",
+    title: "Flush cutters",
+    eyebrow: "Cutting tool",
+    reason: "For trimming filament ends and snipping supports close to the part. Most printers ship with a basic pair; a sharper spare is a welcome upgrade.",
+    url: "https://www.amazon.com/s?k=flush+cutters+precision+side+cutters",
+  },
+  "deburring-tool": {
+    id: "deburring-tool",
+    title: "Deburring tool with spare blades",
+    eyebrow: "Edge cleanup",
+    reason: "A swivel blade that scrapes the flared first-layer edge and brim remains off a print. Works with any printer and any filament.",
+    url: "https://www.amazon.com/s?k=deburring+tool+with+spare+blades",
+  },
+  "indicating-silica-gel": {
+    id: "indicating-silica-gel",
+    title: "Color-indicating silica gel packets",
+    eyebrow: "Dry storage",
+    reason: "Beads change color when they are saturated, and can be dried and reused. Useful in any filament bin or bag.",
+    url: "https://www.amazon.com/s?k=indicating+silica+gel+packets+rechargeable",
+  },
+  "heat-set-insert-kit": {
+    id: "heat-set-insert-kit",
+    title: "Heat-set threaded insert kit",
+    eyebrow: "Stronger assemblies",
+    reason: "Brass inserts that melt into a printed hole so parts can be bolted together repeatedly. Check the thread sizes included.",
+    url: "https://www.amazon.com/s?k=heat+set+insert+kit+M3+brass+3D+printing",
+  },
 };
 
 export const AFFILIATE_PICKS: Record<string, string[]> = {
+  "/guides/which-3d-printer-to-buy": ["bambu-a1-mini", "anycubic-kobra-x", "bambu-x2d", "qidi-plus5"],
+  "/guides/cheap-vs-premium-filament": ["elegoo-pla-plus", "polymaker-polylite-petg", "filament-storage-bags", "digital-scale"],
+  "/guides/upcoming-3d-printers-2027": ["anycubic-kobra-x", "bambu-x2d", "snapmaker-u1"],
+  "/guides/gifts-for-3d-printing-hobbyists": [
+    "flush-cutters",
+    "deburring-tool",
+    "digital-calipers",
+    "digital-scale",
+    "sunlu-s4",
+    "indicating-silica-gel",
+  ],
   "/guides/3d-print-not-sticking-to-bed": ["isopropyl-alcohol", "pva-glue-stick", "pei-build-plate"],
   "/guides/petg-stringing-blobs-sticking": ["sunlu-s4", "pva-glue-stick", "filament-storage-bags"],
   "/guides/filament-ran-out-mid-print": ["digital-scale", "filament-storage-bags"],
@@ -259,6 +354,38 @@ export const AFFILIATE_PICKS: Record<string, string[]> = {
 };
 
 export const RELATED_CONTENT: { path: string; links: RelatedLink[] }[] = [
+  {
+    path: "/guides/which-3d-printer-to-buy",
+    links: [
+      related("/guides/best-3d-printer-under-300", "On a $300 budget", "A1 mini and A1 compared in detail."),
+      related("/guides/upcoming-3d-printers-2027", "Wait for a new model?", "What is announced for early 2027."),
+      related("/tools/filament-cost-calculator", "Cost per print", "Add filament to the first-year budget."),
+    ],
+  },
+  {
+    path: "/guides/cheap-vs-premium-filament",
+    links: [
+      related("/tools/filament-cost-calculator", "Price a print at both spools", "Enter each spool price and the sliced grams."),
+      related("/guides/how-to-dry-filament", "Dry filament properly", "Moisture matters more than the brand."),
+      related("/guides/pla-vs-petg-vs-abs-vs-tpu", "Pick the material first", "PLA, PETG, ABS and TPU side by side."),
+    ],
+  },
+  {
+    path: "/guides/upcoming-3d-printers-2027",
+    links: [
+      related("/guides/which-3d-printer-to-buy", "What to buy today", "Tested printers in three price tiers."),
+      related("/tools/ams-purge-waste-calculator", "Measure purge waste", "See what a tool changer would save you."),
+      related("/guides/reduce-ams-purge-waste", "Cut purge waste now", "Seven changes for the printer you have."),
+    ],
+  },
+  {
+    path: "/guides/gifts-for-3d-printing-hobbyists",
+    links: [
+      related("/guides/3d-printing-beginner-equipment", "What a beginner needs", "Essentials first, upgrades later."),
+      related("/guides/which-3d-printer-to-buy", "Buying the printer itself", "Budget, mid-range and premium picks."),
+      related("/tools/remaining-spool-calculator", "What a scale is for", "Weigh a spool to see how much is left."),
+    ],
+  },
   {
     path: "/guides/3d-print-not-sticking-to-bed",
     links: [

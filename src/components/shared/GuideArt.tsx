@@ -8,7 +8,11 @@ export type GuideArtKind =
   | "runout"
   | "spool-length"
   | "purge"
-  | "pricing";
+  | "pricing"
+  | "printer-tiers"
+  | "filament-tiers"
+  | "release-stages"
+  | "gift-sizes";
 
 type Props = {
   kind: GuideArtKind;
@@ -210,12 +214,121 @@ function Pricing() {
   );
 }
 
+function PrinterGlyph({ x, size, enclosed }: { x: number; size: number; enclosed: boolean }) {
+  const top = 128 - size;
+  return (
+    <g>
+      <rect x={x} y={top} width={size} height={size} rx={6} fill={enclosed ? ACCENT : "none"} fillOpacity={enclosed ? 0.12 : 0} stroke={ACCENT} strokeWidth={1.75} />
+      <rect x={x + size * 0.18} y={128 - size * 0.24} width={size * 0.64} height={4} rx={2} fill={INK} fillOpacity={0.45} />
+      <rect x={x + size * 0.14} y={top + size * 0.2} width={size * 0.72} height={3} rx={1.5} fill={INK} fillOpacity={0.3} />
+      <path d={`M${x + size * 0.44} ${top + size * 0.2} h${size * 0.12} l-${size * 0.03} ${size * 0.13} h-${size * 0.06} Z`} fill={ACCENT} />
+    </g>
+  );
+}
+
+function PrinterTiers() {
+  const tiers = [
+    { cx: 82, size: 52, enclosed: false, label: "Budget", note: "$200 to $320", extra: "self-leveling, often 4 colors" },
+    { cx: 240, size: 70, enclosed: true, label: "Mid-range", note: "$650 to $900", extra: "enclosure or tool changer" },
+    { cx: 398, size: 88, enclosed: true, label: "Premium", note: "$1,100 and up", extra: "size, more tools, offline" },
+  ];
+  return (
+    <>
+      <rect x={24} y={128} width={432} height={3} rx={1.5} fill={INK} fillOpacity={0.18} />
+      {tiers.map((tier) => (
+        <g key={tier.label}>
+          <PrinterGlyph x={tier.cx - tier.size / 2} size={tier.size} enclosed={tier.enclosed} />
+          <text x={tier.cx} y={152} textAnchor="middle" {...LABEL}>{tier.label}</text>
+          <text x={tier.cx} y={168} textAnchor="middle" {...NOTE} fillOpacity={0.85}>{tier.note}</text>
+          <text x={tier.cx} y={183} textAnchor="middle" {...NOTE}>{tier.extra}</text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+function SpoolFace({ cx, cy, fillOpacity }: { cx: number; cy: number; fillOpacity: number }) {
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={44} fill={ACCENT} fillOpacity={fillOpacity} stroke={ACCENT} strokeWidth={1.75} />
+      <circle cx={cx} cy={cy} r={30} fill="none" stroke={ACCENT} strokeOpacity={0.5} strokeWidth={1} />
+      <circle cx={cx} cy={cy} r={15} fill="var(--card)" stroke={INK} strokeOpacity={0.5} strokeWidth={1.5} />
+    </g>
+  );
+}
+
+function FilamentTiers() {
+  return (
+    <>
+      <SpoolFace cx={96} cy={84} fillOpacity={0.14} />
+      <SpoolFace cx={384} cy={84} fillOpacity={0.34} />
+      <text x={96} y={152} textAnchor="middle" {...LABEL}>$14 spool</text>
+      <text x={96} y={168} textAnchor="middle" {...NOTE}>70 cents for a 50 g print</text>
+      <text x={384} y={152} textAnchor="middle" {...LABEL}>$30 spool</text>
+      <text x={384} y={168} textAnchor="middle" {...NOTE}>$1.50 for a 50 g print</text>
+      <path d="M160 84 H320" stroke={INK} strokeOpacity={0.35} strokeWidth={1.5} strokeDasharray="4 5" />
+      <rect x={176} y={66} width={128} height={36} rx={18} fill="var(--card)" stroke={ACCENT} strokeWidth={1.5} />
+      <text x={240} y={89} textAnchor="middle" {...LABEL}>80 cents apart</text>
+    </>
+  );
+}
+
+function ReleaseStages() {
+  const stages = [
+    { cx: 66, label: "Filing or leak", note: "nothing promised", solid: false },
+    { cx: 182, label: "Announced", note: "price may be missing", solid: false },
+    { cx: 298, label: "Pre-order", note: "dates can slip", solid: false },
+    { cx: 414, label: "Shipping, reviewed", note: "safest time to buy", solid: true },
+  ];
+  return (
+    <>
+      <path d="M66 74 H414" stroke={INK} strokeOpacity={0.3} strokeWidth={2} />
+      {stages.map((stage, index) => (
+        <g key={stage.label}>
+          <circle cx={stage.cx} cy={74} r={stage.solid ? 15 : 12} fill={stage.solid ? ACCENT : "var(--card)"} stroke={ACCENT} strokeWidth={2} />
+          <text x={stage.cx} y={79} textAnchor="middle" fontSize={12} fontWeight={700} fill={stage.solid ? "var(--card)" : ACCENT}>{index + 1}</text>
+          <text x={stage.cx} y={116} textAnchor="middle" {...LABEL} fontSize={12.5}>{stage.label}</text>
+          <text x={stage.cx} y={133} textAnchor="middle" {...NOTE}>{stage.note}</text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+function GiftTag({ x, width, label, items }: { x: number; width: number; label: string; items: string[] }) {
+  return (
+    <g>
+      <path d={`M${x + 16} 46 H${x + width} V150 H${x + 16} L${x} 134 V62 Z`} fill={ACCENT} fillOpacity={0.1} stroke={ACCENT} strokeWidth={1.5} strokeLinejoin="round" />
+      <circle cx={x + 16} cy={62} r={4} fill="var(--card)" stroke={ACCENT} strokeWidth={1.5} />
+      <text x={x + 30} y={70} {...LABEL}>{label}</text>
+      {items.map((item, index) => (
+        <text key={item} x={x + 30} y={92 + index * 18} {...NOTE} fillOpacity={0.85} fontSize={12}>{item}</text>
+      ))}
+    </g>
+  );
+}
+
+function GiftSizes() {
+  return (
+    <>
+      <GiftTag x={18} width={134} label="Small" items={["flush cutters", "deburring tool", "silica gel"]} />
+      <GiftTag x={170} width={134} label="Medium" items={["calipers", "spool scale", "storage bags"]} />
+      <GiftTag x={322} width={140} label="Larger" items={["filament dryer", "insert press", "a few spools"]} />
+      <text x={240} y={178} textAnchor="middle" {...NOTE}>All of these work with any filament printer.</text>
+    </>
+  );
+}
+
 const ART: Record<GuideArtKind, { label: string; box?: string; draw: () => ReactNode }> = {
   "first-layer": { box: "0 34 480 162", label: "Three nozzle heights over a build plate: too high, about right and too low.", draw: FirstLayer },
   petg: { box: "0 34 480 162", label: "Two pairs of printed towers: one with strings and blobs between them, one clean.", draw: Petg },
   runout: { label: "Two bars comparing a 165 gram print with 148 grams left on a spool, 17 grams short.", draw: Runout },
   "spool-length": { label: "A filament spool with a line unwinding from it, labeled about 335 meters per kilogram of 1.75 mm PLA.", draw: SpoolLength },
   purge: { label: "Two color changes: dark to light needs a long flush, light to dark a short one.", draw: Purge },
+  "printer-tiers": { box: "0 26 480 170", label: "Three printers growing in size: budget from 200 to 320 dollars, mid-range from 650 to 900 dollars, premium from 1,100 dollars.", draw: PrinterTiers },
+  "filament-tiers": { box: "0 26 480 156", label: "A 14 dollar spool and a 30 dollar spool. A 50 gram print costs 70 cents from one and 1 dollar 50 from the other, 80 cents apart.", draw: FilamentTiers },
+  "release-stages": { box: "0 40 480 108", label: "Four stages of a printer launch: filing or leak, announced, pre-order, then shipping and reviewed, the safest time to buy.", draw: ReleaseStages },
+  "gift-sizes": { box: "0 32 480 160", label: "Three gift tags: small gifts such as flush cutters, medium gifts such as calipers and a scale, larger gifts such as a filament dryer.", draw: GiftSizes },
   pricing: { box: "0 6 480 166", label: "A bar splitting a 17 dollar 67 cent price into material, power and wear, failed prints, time and profit.", draw: Pricing },
 };
 

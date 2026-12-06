@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { ForumVoices } from "@/components/shared/ForumVoices";
 import { GuideArt } from "@/components/shared/GuideArt";
-import { GuideShell, type GuideFaq } from "@/components/shared/GuideShell";
+import { GuideShell, type GuideFaq, type GuideSection } from "@/components/shared/GuideShell";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { ToolCallout } from "@/components/shared/ToolCallout";
 import { beginnerGuideMetadata } from "@/lib/beginnerGuides";
@@ -32,6 +32,17 @@ const SOURCES: Source[] = [
   { label: "Bambu Lab Wiki: Retraction settings in Bambu Studio", url: BAMBU_RETRACTION, checked: CHECKED },
   { label: "Bambu Lab Community Forum: Constant PETG failures on a new X1C", url: BAMBU_FAILURES_THREAD, checked: CHECKED },
   { label: "Bambu Lab Community Forum: Bambu PETG(s) stick to plate too well and leave residue", url: BAMBU_STICK_THREAD, checked: CHECKED },
+];
+
+const CONTENTS: GuideSection[] = [
+  { id: "1-dry-the-spool", label: "1. Dry the spool" },
+  { id: "2-nozzle-temperature", label: "2. Nozzle temperature" },
+  { id: "3-retraction", label: "3. Retraction" },
+  { id: "4-fan", label: "4. Fan" },
+  { id: "5-blobs", label: "5. Blobs" },
+  { id: "6-sticks-too-hard", label: "6. Sticks too hard" },
+  { id: "7-will-not-stick", label: "7. Will not stick" },
+  { id: "is-petg-worth-it", label: "Is PETG worth it?" },
 ];
 
 const FAQ: GuideFaq[] = [
@@ -64,6 +75,7 @@ export default function GuidePage() {
         "Keep the part-cooling fan on for PETG unless you need maximum strength. Prusa says cooling keeps detail and prevents stringing and oozing.",
         "If the print welds itself to the plate, change the surface or add a separation layer. Do not pry it off a warm plate.",
       ]}
+      contents={CONTENTS}
       faq={FAQ}
       sources={SOURCES}
       art={<GuideArt kind="petg" caption="Strings and blobs form on travel moves between parts. Illustration, not a photo." />}
@@ -99,7 +111,7 @@ export default function GuidePage() {
         ]}
       />
 
-      <h2>1. Dry the spool before you touch a setting</h2>
+      <h2 id="1-dry-the-spool">1. Dry the spool before you touch a setting</h2>
       <p>
         Bambu Lab&apos;s{" "}
         <a href={BAMBU_DRY} rel="noopener noreferrer" target="_blank">drying page</a>{" "}
@@ -118,7 +130,7 @@ export default function GuidePage() {
         full table with each source.
       </p>
 
-      <h2>2. Lower the nozzle temperature in small steps</h2>
+      <h2 id="2-nozzle-temperature">2. Lower the nozzle temperature in small steps</h2>
       <p>
         Prusa&apos;s advice for stringing is to drop the nozzle temperature by
         5 to 10 °C and check whether it improves. Stay inside the range the
@@ -127,7 +139,7 @@ export default function GuidePage() {
         test each time.
       </p>
 
-      <h2>3. Check retraction against your printer&apos;s profile</h2>
+      <h2 id="3-retraction">3. Check retraction against your printer&apos;s profile</h2>
       <p>
         Prusa&apos;s PETG page says stringing can be moderated with higher
         retraction and a lower nozzle temperature. Retraction limits depend on
@@ -141,7 +153,7 @@ export default function GuidePage() {
         transfer.
       </p>
 
-      <h2>4. Use the fan PETG actually needs</h2>
+      <h2 id="4-fan">4. Use the fan PETG actually needs</h2>
       <p>
         Prusa says it is important to cool a PETG print because cooling keeps
         the model detailed and prevents stringing and oozing. Its suggested
@@ -150,7 +162,7 @@ export default function GuidePage() {
         when you want maximum toughness and can accept a rougher surface.
       </p>
 
-      <h2>5. Deal with blobs at the nozzle</h2>
+      <h2 id="5-blobs">5. Deal with blobs at the nozzle</h2>
       <p>
         PETG oozes, and Prusa notes it can leave a thin layer in the nozzle.
         Plastic that collects on the nozzle can drop onto the part as a blob. Start each print with a
@@ -159,7 +171,7 @@ export default function GuidePage() {
         last suggestion is the simplest test: try a different spool.
       </p>
 
-      <h2>6. When PETG sticks too hard to the plate</h2>
+      <h2 id="6-sticks-too-hard">6. When PETG sticks too hard to the plate</h2>
       <p>
         This is a surface problem, not a settings problem. Prusa&apos;s
         instruction is direct: do not print PETG on the smooth PEI sheet,
@@ -179,7 +191,7 @@ export default function GuidePage() {
         not manufacturer instructions, so check what your plate maker allows.
       </p>
 
-      <h2>7. When PETG will not stick at all</h2>
+      <h2 id="7-will-not-stick">7. When PETG will not stick at all</h2>
       <p>
         The usual cause is a plate that needs washing, followed by a first
         layer that is too fast or too cold. The steps are the same as for any
@@ -190,7 +202,7 @@ export default function GuidePage() {
         damaged.
       </p>
 
-      <h2>Is PETG worth the trouble?</h2>
+      <h2 id="is-petg-worth-it">Is PETG worth the trouble?</h2>
       <p>
         For parts that sit in a hot car, hold a load or live outdoors,
         usually yes. For display pieces and fine detail, PLA is easier and

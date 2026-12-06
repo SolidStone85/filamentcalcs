@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { ForumVoices } from "@/components/shared/ForumVoices";
 import { GuideArt } from "@/components/shared/GuideArt";
-import { GuideShell, type GuideFaq } from "@/components/shared/GuideShell";
+import { GuideShell, type GuideFaq, type GuideSection } from "@/components/shared/GuideShell";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { ToolCallout } from "@/components/shared/ToolCallout";
 import { beginnerGuideMetadata } from "@/lib/beginnerGuides";
@@ -24,6 +24,17 @@ const SOURCES: Source[] = [
   { label: "Bambu Lab Wiki: Reduce wasting during filament change", url: BAMBU_REDUCE, checked: CHECKED },
   { label: "Bambu Lab Community Forum: Excessive Purging on A1 (and other models)", url: PURGE_THREAD, checked: CHECKED },
   { label: "Bambu Lab Community Forum: The new purge reduction", url: MULTIPLIER_THREAD, checked: CHECKED },
+];
+
+const CONTENTS: GuideSection[] = [
+  { id: "1-more-copies", label: "1. More copies" },
+  { id: "2-fewer-changes", label: "2. Fewer changes" },
+  { id: "3-into-infill", label: "3. Into infill" },
+  { id: "4-into-supports", label: "4. Into supports" },
+  { id: "5-spare-object", label: "5. Spare object" },
+  { id: "6-flushing-volumes", label: "6. Flushing volumes" },
+  { id: "7-weigh-it", label: "7. Weigh it" },
+  { id: "when-to-skip-color", label: "When to skip color" },
 ];
 
 const FAQ: GuideFaq[] = [
@@ -56,6 +67,7 @@ export default function GuidePage() {
         "Send the transition filament into infill, supports or a spare object instead of the waste chute.",
         "Lower flushing volumes last, in small steps, and test each color pair. Then weigh the real waste, because the slicer's estimate can be off.",
       ]}
+      contents={CONTENTS}
       faq={FAQ}
       sources={SOURCES}
       art={<GuideArt kind="purge" caption="Clearing a dark color before a light one takes the most filament. Illustration, not to scale." />}
@@ -90,7 +102,7 @@ export default function GuidePage() {
         ]}
       />
 
-      <h2>1. Print more copies on one plate</h2>
+      <h2 id="1-more-copies">1. Print more copies on one plate</h2>
       <p>
         When the printer works layer by layer across the whole plate, a
         filament change serves every part on that layer. Four copies of a
@@ -99,7 +111,7 @@ export default function GuidePage() {
         you will ever want a second copy, print it now.
       </p>
 
-      <h2>2. Make fewer changes</h2>
+      <h2 id="2-fewer-changes">2. Make fewer changes</h2>
       <p>
         The count that matters is changes, which the slicer shows after
         slicing. It grows with every layer that contains more than one
@@ -121,7 +133,7 @@ export default function GuidePage() {
         </li>
       </ul>
 
-      <h2>3. Flush into the infill</h2>
+      <h2 id="3-into-infill">3. Flush into the infill</h2>
       <p>
         Bambu Lab&apos;s{" "}
         <a href={BAMBU_REDUCE} rel="noopener noreferrer" target="_blank">waste reduction page</a>{" "}
@@ -135,7 +147,7 @@ export default function GuidePage() {
         Thin walls in light colors deserve a test print for the same reason.
       </p>
 
-      <h2>4. Flush into the supports</h2>
+      <h2 id="4-into-supports">4. Flush into the supports</h2>
       <p>
         Supports get thrown away anyway, so Bambu Lab lets the slicer print
         them with transition filament. The wiki notes this option will not
@@ -143,7 +155,7 @@ export default function GuidePage() {
         models that need supports in the first place.
       </p>
 
-      <h2>5. Flush into a spare object</h2>
+      <h2 id="5-spare-object">5. Flush into a spare object</h2>
       <p>
         You can also name an object on the plate to take the transition
         filament. It comes out in mixed, streaky colors, so choose something
@@ -152,7 +164,7 @@ export default function GuidePage() {
         part, as long as it is a part you would have printed anyway.
       </p>
 
-      <h2>6. Lower flushing volumes, carefully</h2>
+      <h2 id="6-flushing-volumes">6. Lower flushing volumes, carefully</h2>
       <p>
         The slicer sets a flush amount for each pair of colors, and a
         multiplier scales them all. Bambu Lab&apos;s wiki gives the reason the
@@ -176,7 +188,7 @@ export default function GuidePage() {
         stop reducing when you see tinting in the first lines after a change.
       </p>
 
-      <h2>7. Weigh what actually comes out</h2>
+      <h2 id="7-weigh-it">7. Weigh what actually comes out</h2>
       <p>
         The slicer&apos;s flush figure is an estimate. The forum post quoted
         above measured 44 g in the bucket against a calculated 16.69 g over
@@ -196,7 +208,7 @@ export default function GuidePage() {
         what share of the filament is thrown away and what it costs.
       </ToolCallout>
 
-      <h2>When multi-color is not worth it</h2>
+      <h2 id="when-to-skip-color">When multi-color is not worth it</h2>
       <p>
         Some prints will always be wasteful: small, many colors, changes on
         every layer. That can still be fine for a gift or a product with the

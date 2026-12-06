@@ -17,6 +17,42 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "which-3d-printer-to-buy",
+    category: "buying",
+    title: "Which 3D Printer Should You Buy? Budget, Mid-Range and Premium",
+    shortTitle: "Which printer to buy, by budget",
+    description: "Thirteen filament printers in three price tiers, from about $200 to $2,500, with dated prices, build sizes, what reviewers liked and the drawbacks they named.",
+    publishedAt: "2026-12-05", updatedAt: "2026-12-05", readMinutes: 10,
+    relatedToolSlugs: ["filament-cost-calculator", "ams-purge-waste-calculator", "electricity-cost-calculator"],
+  },
+  {
+    slug: "cheap-vs-premium-filament",
+    category: "buying",
+    title: "Cheap vs Premium Filament: What to Buy and When to Pay More",
+    shortTitle: "Cheap vs premium filament",
+    description: "A $14 spool and a $30 spool differ by about 80 cents on a 50 g print. See what the extra money buys, where budget PLA is fine and which named spools reviewers rate.",
+    publishedAt: "2026-12-05", updatedAt: "2026-12-05", readMinutes: 8,
+    relatedToolSlugs: ["filament-cost-calculator", "material-comparison", "remaining-spool-calculator"],
+  },
+  {
+    slug: "upcoming-3d-printers-2027",
+    category: "buying",
+    title: "Upcoming 3D Printers for 2027: Announced, Priced and Shipping",
+    shortTitle: "Upcoming printers for 2027",
+    description: "What is announced for early 2027 and what is only a filing: Bambu Lab P3C, Creality K3, QIDI Q3D, Prusa INDX and Elegoo Centauri X Ultra, with prices, dates and sources.",
+    publishedAt: "2026-12-05", updatedAt: "2026-12-05", readMinutes: 7,
+    relatedToolSlugs: ["ams-purge-waste-calculator", "filament-cost-calculator"],
+  },
+  {
+    slug: "gifts-for-3d-printing-hobbyists",
+    category: "buying",
+    title: "Gifts for Someone Who 3D Prints: Ideas From $9 to $70",
+    shortTitle: "Gifts for a 3D printing hobbyist",
+    description: "Gift ideas that work with any filament printer, sorted by price: cutters, calipers, a scale, dry storage, a dryer and filament. Includes what to check first and what to skip.",
+    publishedAt: "2026-12-05", updatedAt: "2026-12-05", readMinutes: 7,
+    relatedToolSlugs: ["remaining-spool-calculator", "filament-cost-calculator", "electricity-cost-calculator"],
+  },
+  {
     slug: "3d-print-not-sticking-to-bed",
     category: "fixes",
     title: "3D Print Not Sticking to the Bed? Seven Checks in Order",
@@ -202,7 +238,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "best-3d-printer-under-300",
-    category: "start",
+    category: "buying",
     title: "3D Printers Under $300: A1 mini vs A1",
     shortTitle: "Printers on a $300 budget",
     description:

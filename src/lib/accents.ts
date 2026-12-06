@@ -43,6 +43,7 @@ export const TOOL_KINDS: Record<string, string> = {
 
 export type GuideCategoryId =
   | "start"
+  | "buying"
   | "cost"
   | "filament"
   | "fixes"
@@ -63,6 +64,12 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
     title: "Getting started",
     blurb: "First printer, first print, and what to buy later.",
     accent: "cyan",
+  },
+  {
+    id: "buying",
+    title: "Buying guides",
+    blurb: "Printers, filament, tools and gifts, with dated prices and named sources.",
+    accent: "gold",
   },
   {
     id: "fixes",

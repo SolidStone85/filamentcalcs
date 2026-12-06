@@ -48,6 +48,7 @@ export default function HomePage() {
       { "@id": `${SITE.url}/#organization`, ...ORGANIZATION_JSONLD },
     ],
   };
+  const BUYING_GUIDE_SLUGS = ["which-3d-printer-to-buy", "cheap-vs-premium-filament", "gifts-for-3d-printing-hobbyists", "upcoming-3d-printers-2027"];
   const guides = ["3d-printing-cost-breakdown", "best-3d-printer-under-300", "multi-color-printing-ams-worth-it"]
     .map((slug) => GUIDES.find((guide) => guide.slug === slug)!)
     .filter(Boolean);
@@ -144,6 +145,22 @@ export default function HomePage() {
           {guides.map((guide) => (
             <GuideTile key={guide.slug} guide={guide} />
           ))}
+        </div>
+      </section>
+
+      <section className="mt-12" aria-labelledby="buying-guidance">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="buying-guidance" className="text-xl font-semibold tracking-tight">Buying something?</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">Printers, filament and gifts, sorted by budget, with dated prices and the drawbacks reviewers named.</p>
+          </div>
+          <Link href="/guides#buying" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">All buying guides</Link>
+        </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {BUYING_GUIDE_SLUGS.map((slug) => {
+            const guide = GUIDES.find((item) => item.slug === slug)!;
+            return <GuideTile key={slug} guide={guide} compact />;
+          })}
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { ForumVoices } from "@/components/shared/ForumVoices";
 import { GuideArt } from "@/components/shared/GuideArt";
-import { GuideShell, type GuideFaq } from "@/components/shared/GuideShell";
+import { GuideShell, type GuideFaq, type GuideSection } from "@/components/shared/GuideShell";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { ToolCallout } from "@/components/shared/ToolCallout";
 import { beginnerGuideMetadata } from "@/lib/beginnerGuides";
@@ -47,6 +47,17 @@ const SHIPPING = 5;
 const ETSY_TRANSACTION = 0.065 * (RESULT.suggestedPrice + SHIPPING);
 const ETSY_LISTING = 0.2;
 
+const CONTENTS: GuideSection[] = [
+  { id: "1-production-cost", label: "1. Production cost" },
+  { id: "2-failed-prints", label: "2. Failed prints" },
+  { id: "3-your-time", label: "3. Your time" },
+  { id: "4-margin", label: "4. Margin" },
+  { id: "5-the-market", label: "5. The market" },
+  { id: "6-marketplace-fees", label: "6. Marketplace fees" },
+  { id: "three-situations", label: "Three situations" },
+  { id: "check-the-license", label: "Check the license" },
+];
+
 const FAQ: GuideFaq[] = [
   {
     q: "Should I charge by the hour of print time?",
@@ -77,6 +88,7 @@ export default function GuidePage() {
         "Cost tells you the lowest price you can accept. It does not tell you what a buyer will pay.",
         "If you sell through a marketplace, subtract its fees before you call the remainder profit.",
       ]}
+      contents={CONTENTS}
       faq={FAQ}
       sources={SOURCES}
       art={<GuideArt kind="pricing" caption="The worked example from this guide, split into its parts. Illustration of calculated figures." />}
@@ -109,19 +121,19 @@ export default function GuidePage() {
         ]}
       />
 
-      <h2>Step 1: Find the production cost</h2>
+      <h2 id="1-production-cost">Step 1: Find the production cost</h2>
       <p>Three things are used up every time the printer runs.</p>
       <ul>
         <li>
-          <strong>Filament.</strong> The slicer&apos;s grams, including
+          <strong>Filament.</strong>{" "}The slicer&apos;s grams, including
           supports, times your price per gram.
         </li>
         <li>
-          <strong>Electricity.</strong> Usually cents per print, but worth
+          <strong>Electricity.</strong>{" "}Usually cents per print, but worth
           entering once so it stops being a guess.
         </li>
         <li>
-          <strong>Printer wear.</strong> The printer&apos;s price spread over
+          <strong>Printer wear.</strong>{" "}The printer&apos;s price spread over
           the hours you expect it to last, times the hours this job takes.
         </li>
       </ul>
@@ -134,7 +146,7 @@ export default function GuidePage() {
         figure is an assumption you should replace with your own.
       </p>
 
-      <h2>Step 2: Allow for failed prints</h2>
+      <h2 id="2-failed-prints">Step 2: Allow for failed prints</h2>
       <p>
         Some prints fail, and the good ones have to pay for them. At an{" "}
         {JOB.failureRatePercent}% failure rate the example&apos;s{" "}
@@ -148,7 +160,7 @@ export default function GuidePage() {
         use in a quote.
       </ToolCallout>
 
-      <h2>Step 3: Charge for your time</h2>
+      <h2 id="3-your-time">Step 3: Charge for your time</h2>
       <p>
         Count the minutes you actually spend: slicing, starting the job,
         removing supports, cleaning up, packing, messaging the customer.
@@ -164,7 +176,7 @@ export default function GuidePage() {
         are paying to do the job.
       </p>
 
-      <h2>Step 4: Add a margin</h2>
+      <h2 id="4-margin">Step 4: Add a margin</h2>
       <p>
         The margin pays for risk, the customer who changes their mind, and
         the reason to bother. This site&apos;s calculator applies the markup
@@ -178,7 +190,7 @@ export default function GuidePage() {
         your own job.
       </ToolCallout>
 
-      <h2>Step 5: Check the market</h2>
+      <h2 id="5-the-market">Step 5: Check the market</h2>
       <p>
         Your cost sets the minimum. It does not set the price. Look at what
         comparable items sell for, and be honest about the comparison: a
@@ -202,7 +214,7 @@ export default function GuidePage() {
         </li>
       </ul>
 
-      <h2>Step 6: Subtract marketplace fees</h2>
+      <h2 id="6-marketplace-fees">Step 6: Subtract marketplace fees</h2>
       <p>
         Selling through a platform adds costs that come out of every order.
         As one example,{" "}
@@ -221,7 +233,7 @@ export default function GuidePage() {
         before you set a price.
       </p>
 
-      <h2>Three situations, three prices</h2>
+      <h2 id="three-situations">Three situations, three prices</h2>
       <h3>A friend or family member</h3>
       <p>
         Charge the floor without the markup, or just the materials. Say that
@@ -242,7 +254,7 @@ export default function GuidePage() {
         covers what else changes when it stops being a favor.
       </p>
 
-      <h2>Before you quote: check the license</h2>
+      <h2 id="check-the-license">Before you quote: check the license</h2>
       <p>
         If you did not design the model, check that its license allows
         selling prints. Many models are shared for personal use only, and

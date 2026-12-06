@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { ForumVoices } from "@/components/shared/ForumVoices";
 import { GuideArt } from "@/components/shared/GuideArt";
-import { GuideShell, type GuideFaq } from "@/components/shared/GuideShell";
+import { GuideShell, type GuideFaq, type GuideSection } from "@/components/shared/GuideShell";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { ToolCallout } from "@/components/shared/ToolCallout";
 import { beginnerGuideMetadata } from "@/lib/beginnerGuides";
@@ -26,6 +26,18 @@ const SOURCES: Source[] = [
   { label: "Prusa Knowledge Base: Print surface preparation", url: PRUSA_SURFACE, checked: CHECKED },
   { label: "Bambu Lab Wiki: Build plates", url: BAMBU_PLATES, checked: CHECKED },
   { label: "Bambu Lab Community Forum: Constant PETG failures on a new X1C", url: BAMBU_PETG_THREAD, checked: CHECKED },
+];
+
+const CONTENTS: GuideSection[] = [
+  { id: "1-clean-the-plate", label: "1. Clean the plate" },
+  { id: "2-plate-and-profile", label: "2. Plate and profile" },
+  { id: "3-first-layer-height", label: "3. First-layer height" },
+  { id: "4-speed-and-bed-heat", label: "4. Speed and bed heat" },
+  { id: "5-brim", label: "5. Brim" },
+  { id: "6-glue", label: "6. Glue" },
+  { id: "7-worn-surface", label: "7. Worn surface" },
+  { id: "sticks-too-well", label: "Sticks too well" },
+  { id: "what-it-costs", label: "What it costs" },
 ];
 
 const FAQ: GuideFaq[] = [
@@ -58,6 +70,7 @@ export default function GuidePage() {
         "Do not push the nozzle lower to force adhesion. Prusa says that can damage the sheet.",
         "A print that sticks too well is the same problem in reverse. Let the plate cool fully and use a separation layer where the maker calls for one.",
       ]}
+      contents={CONTENTS}
       faq={FAQ}
       sources={SOURCES}
       art={<GuideArt kind="first-layer" caption="A first layer needs a clean plate, the right gap and a slow start. Illustration, not a photo." />}
@@ -90,7 +103,7 @@ export default function GuidePage() {
         ]}
       />
 
-      <h2>1. Clean the plate the way its maker says</h2>
+      <h2 id="1-clean-the-plate">1. Clean the plate the way its maker says</h2>
       <p>
         Fingerprints are enough to stop a first layer bonding. Prusa&apos;s{" "}
         <a href={PRUSA_SURFACE} rel="noopener noreferrer" target="_blank">surface preparation guide</a>{" "}
@@ -110,7 +123,7 @@ export default function GuidePage() {
         brand.
       </p>
 
-      <h2>2. Match the plate, the material and the slicer profile</h2>
+      <h2 id="2-plate-and-profile">2. Match the plate, the material and the slicer profile</h2>
       <p>
         Plates are not interchangeable. Bambu Lab&apos;s{" "}
         <a href={BAMBU_PLATES} rel="noopener noreferrer" target="_blank">build plate page</a>{" "}
@@ -126,7 +139,7 @@ export default function GuidePage() {
         that does not suit another.
       </p>
 
-      <h2>3. Set the first-layer height with the printer&apos;s own routine</h2>
+      <h2 id="3-first-layer-height">3. Set the first-layer height with the printer&apos;s own routine</h2>
       <p>
         If the nozzle is too high, the line sits on the plate like a loose
         thread. If it is too low, little or no plastic comes out because the
@@ -136,7 +149,7 @@ export default function GuidePage() {
         damage the sheet.
       </p>
 
-      <h2>4. Slow the first layers and check bed temperature</h2>
+      <h2 id="4-speed-and-bed-heat">4. Slow the first layers and check bed temperature</h2>
       <p>
         Prusa suggests reducing print speed to about 75% for the first three
         layers when adhesion is marginal, and raising the heatbed by 5 to
@@ -145,7 +158,7 @@ export default function GuidePage() {
         at a time, so you can tell which change helped.
       </p>
 
-      <h2>5. Add a brim before you add glue</h2>
+      <h2 id="5-brim">5. Add a brim before you add glue</h2>
       <p>
         A brim prints a flat ring around the part, which Prusa describes as
         increasing the surface area of the first layer. It suits tall thin
@@ -154,7 +167,7 @@ export default function GuidePage() {
         surface alone.
       </p>
 
-      <h2>6. Use glue for the job it actually does</h2>
+      <h2 id="6-glue">6. Use glue for the job it actually does</h2>
       <p>
         Glue stick has two opposite uses. On some plates it helps a material
         hold. On others it is a separation layer that stops a material bonding
@@ -166,7 +179,7 @@ export default function GuidePage() {
         anything.
       </p>
 
-      <h2>7. Look for a worn or damaged surface</h2>
+      <h2 id="7-worn-surface">7. Look for a worn or damaged surface</h2>
       <p>
         If one patch of the plate never holds after cleaning, inspect it.
         Coatings wear, and a dented or bent sheet will not sit flat. Prusa
@@ -174,7 +187,7 @@ export default function GuidePage() {
         reason to replace a sheet. A bubble, a peeled area or a bend is.
       </p>
 
-      <h2>When the print sticks too well</h2>
+      <h2 id="sticks-too-well">When the print sticks too well</h2>
       <p>
         Wait. Prusa&apos;s guidance is to remove prints only after they have
         cooled, then flex the sheet, and not to use spatulas or knives. Most
@@ -189,7 +202,7 @@ export default function GuidePage() {
         surface it recommends for that material.
       </p>
 
-      <h2>What a failed first layer really costs</h2>
+      <h2 id="what-it-costs">What a failed first layer really costs</h2>
       <p>
         A failure in the first five minutes wastes a few grams. The expensive
         failures are the ones that let go at hour ten, after most of the

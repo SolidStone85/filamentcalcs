@@ -10,6 +10,7 @@ import type { Source } from "@/lib/reference";
 import { SITE } from "@/lib/tools";
 
 export type GuideFaq = { q: string; a: string };
+export type GuideSection = { id: string; label: string };
 
 type Props = {
   guide: Guide;
@@ -20,6 +21,8 @@ type Props = {
   faq: GuideFaq[];
   /** Every external page the guide relies on, with the date it was last read. */
   sources: Source[];
+  /** Jump links to the main headings. Each id must match an h2 id in the body. */
+  contents?: GuideSection[];
   /** Article art rendered between the short answer and the text. */
   art?: ReactNode;
   /** Product block and related links, rendered by the page so each keeps its own pagePath. */
@@ -36,6 +39,7 @@ export function GuideShell({
   shortAnswer,
   faq,
   sources,
+  contents,
   art,
   picks,
   related,
@@ -97,16 +101,39 @@ export function GuideShell({
         </ul>
       </section>
 
+      {contents && contents.length > 0 ? (
+        <nav aria-labelledby="guide-contents-heading" className="mt-6">
+          <h2 id="guide-contents-heading" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            On this page
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {contents.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`} className="fc-chip min-h-9 px-3 text-[0.72rem]">
+                  {section.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="#guide-faq-heading" className="fc-chip min-h-9 px-3 text-[0.72rem]">Questions</a>
+            </li>
+            <li>
+              <a href="#guide-sources-heading" className="fc-chip min-h-9 px-3 text-[0.72rem]">Sources</a>
+            </li>
+          </ul>
+        </nav>
+      ) : null}
+
       {art ? <div className="mt-8">{art}</div> : null}
 
-      <div className="fc-guide-body mt-8 max-w-none space-y-5 text-sm leading-7">
+      <div className="fc-guide-body mt-8 max-w-none space-y-5 text-[0.9375rem] leading-7">
         {children}
       </div>
 
       {picks}
 
       <section aria-labelledby="guide-faq-heading" className="mt-10 rounded-xl border bg-muted/20 p-5">
-        <h2 id="guide-faq-heading" className="text-lg font-semibold tracking-tight">
+        <h2 id="guide-faq-heading" className="scroll-mt-24 text-lg font-semibold tracking-tight">
           Frequently asked
         </h2>
         <dl className="mt-5 space-y-5">
@@ -120,7 +147,7 @@ export function GuideShell({
       </section>
 
       <section aria-labelledby="guide-sources-heading" className="mt-10">
-        <h2 id="guide-sources-heading" className="text-lg font-semibold tracking-tight">
+        <h2 id="guide-sources-heading" className="scroll-mt-24 text-lg font-semibold tracking-tight">
           Sources
         </h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-xs leading-5 text-muted-foreground marker:text-primary">
