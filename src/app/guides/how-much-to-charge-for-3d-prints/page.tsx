@@ -99,7 +99,7 @@ export default function GuidePage() {
         Sooner or later someone sees your printer and asks what you would
         charge to make them something. Most people guess, and most guesses
         are too low because they count the filament and nothing else. A
-        price you can defend takes about five minutes and four numbers.
+        price you can defend takes about five minutes and a handful of numbers you already have.
       </p>
 
       <ForumVoices
@@ -180,7 +180,7 @@ export default function GuidePage() {
       <p>
         The margin pays for risk, the customer who changes their mind, and
         the reason to bother. This site&apos;s calculator applies the markup
-        to production cost and leaves labor as it is. With the example
+        to production cost after the failure allowance and leaves labor as it is. With the example
         markup of {JOB.markup} times, the suggested price is{" "}
         {usd(RESULT.suggestedPrice)}: {usd(RESULT.profit)} above the floor, a
         margin of about {Math.round(RESULT.marginPercent)}%.
@@ -236,8 +236,8 @@ export default function GuidePage() {
       <h2 id="three-situations">Three situations, three prices</h2>
       <h3>A friend or family member</h3>
       <p>
-        Charge the floor without the markup, or just the materials. Say that
-        it is at cost.
+        Charge the floor without the markup, drop the labor if you like, or
+        charge just the materials. Say that it is at cost.
       </p>
       <h3>A one-off custom job</h3>
       <p>

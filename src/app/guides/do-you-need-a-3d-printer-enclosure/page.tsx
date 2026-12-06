@@ -98,7 +98,7 @@ export default function GuidePage() {
       </p>
 
       <h2 id="by-material">The answer by material</h2>
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="fc-wide-table overflow-x-auto rounded-xl border">
         <table className="min-w-[34rem]">
           <caption className="sr-only">Whether common filament materials need an enclosure</caption>
           <thead>

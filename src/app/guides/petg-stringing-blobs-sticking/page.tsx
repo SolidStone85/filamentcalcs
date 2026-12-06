@@ -204,8 +204,9 @@ export default function GuidePage() {
 
       <h2 id="is-petg-worth-it">Is PETG worth the trouble?</h2>
       <p>
-        For parts that sit in a hot car, hold a load or live outdoors,
-        usually yes. For display pieces and fine detail, PLA is easier and
+        For parts that hold a load, get warm or live outdoors, usually yes.
+        A dashboard in summer sun can get hot enough to soften PETG too, so
+        use ASA or ABS there. For display pieces and fine detail, PLA is easier and
         Prusa itself lists PETG as not great for detailed parts. Pick by what
         the part has to survive, not by which material is newer.
       </p>

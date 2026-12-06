@@ -117,8 +117,8 @@ export default function GuidePage() {
       guide={guide}
       reviewedLabel="Published December 5, 2026 (UTC); all entries read December 5, 2026"
       shortAnswer={[
-        "Five consumer filament printers are announced or on pre-order for early 2027: Bambu Lab P3C, Creality K3, QIDI Q3D, Prusa's INDX tool changer and Elegoo's Centauri X Ultra.",
-        "The common thread is more nozzles or toolheads per printer, which cuts the filament wasted on color changes. Prices for that now start around $700 to $850.",
+        "Five consumer filament printers are worth watching for early 2027. Four are announced or on pre-order: Bambu Lab P3C, Creality K3, QIDI Q3D and Elegoo's Centauri X Ultra. Prusa's INDX tool changer has been on sale since August 2026, with a wait on new orders.",
+        "The common thread is more nozzles or toolheads per printer, which cuts the filament wasted on color changes. In this list that runs from $599 for the two-nozzle QIDI Q3D to about $2,000 for Prusa's tool changer.",
         "Announced is not the same as shipping, and shipping is not the same as reviewed. Only the Prusa has a hands-on review in the sources used here.",
         "If you need a printer now, buy a current reviewed one. Waiting only pays when a new model adds the exact thing you need.",
       ]}
@@ -130,9 +130,9 @@ export default function GuidePage() {
       related={<RelatedContent pagePath={`/guides/${SLUG}`} className="mt-10" />}
     >
       <p>
-        Every November the big makers show next year&apos;s printers at the
-        Formnext trade show, and every December people ask whether to buy now
-        or wait. This page separates what has actually been announced, with a
+        Every autumn the big makers announce next year&apos;s printers, many
+        of them around the Formnext trade show in November, and every December
+        people ask whether to buy now or wait. This page separates what has actually been announced, with a
         price and a date, from what is only a regulatory filing or a preview.
       </p>
 
@@ -153,7 +153,7 @@ export default function GuidePage() {
       </p>
 
       <h2 id="list">What is announced, with price and date</h2>
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="fc-wide-table overflow-x-auto rounded-xl border">
         <table className="min-w-[42rem]">
           <caption className="sr-only">Upcoming 3D printers with status, price and expected shipping</caption>
           <thead>
@@ -276,7 +276,7 @@ export default function GuidePage() {
       <p>
         If you are cutting purge waste on the printer you already have, the{" "}
         <Link href="/guides/reduce-ams-purge-waste">purge waste guide</Link>{" "}
-        has seven changes that cost nothing.
+        lists seven changes, starting with the ones that cost nothing.
       </p>
     </GuideShell>
   );

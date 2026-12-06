@@ -39,7 +39,9 @@ const ROWS = ["pla", "petg", "abs", "asa", "tpu"].map((id) => {
 
 const PLA = ROWS[0];
 const PRINT_SIZES = [10, 25, 50, 100, 250, 500];
-const RATES = PRINTER_PRESETS.filter((preset) => preset.id !== "custom");
+const RATES = PRINTER_PRESETS.filter((preset) => preset.id !== "custom").sort(
+  (a, b) => a.throughputGramsPerHour - b.throughputGramsPerHour,
+);
 
 const round = (value: number) => Math.round(value).toLocaleString("en-US");
 
@@ -62,7 +64,7 @@ const FAQ: GuideFaq[] = [
   },
   {
     q: "Why does a 1 kg spool of ABS have more meters than PLA?",
-    a: "ABS is less dense. A kilogram of a lighter plastic takes up more volume, so at the same diameter it makes a longer strand. Slicers work in grams or volume, so the extra length does not mean more prints of the same model by weight.",
+    a: "ABS is less dense. A kilogram of a lighter plastic takes up more volume, so at the same diameter it makes a longer strand. The same model also weighs less in ABS, about 15 percent less than in PLA, so a kilogram of ABS makes roughly 15 to 20 percent more copies.",
   },
   {
     q: "How do I know how much is left on a part-used spool?",
@@ -94,7 +96,8 @@ export default function GuidePage() {
         There are three honest answers to this question, because people mean
         three different things by it: how many meters, how many prints, and
         how many hours of printing. All three are simple arithmetic once you
-        know one number from your slicer.
+        know the weight your slicer reports, plus your printing speed for the
+        hours.
       </p>
 
       <h2 id="in-meters">In meters</h2>

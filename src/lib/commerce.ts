@@ -170,20 +170,6 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
     reason: "A 260 mm open-frame printer with four-color printing built in. Compare the delivered price with Anycubic's own store and check which bundle the listing is.",
     url: "https://www.amazon.com/s?k=Anycubic+Kobra+X+3D+printer",
   },
-  "creality-sparkx-i7": {
-    id: "creality-sparkx-i7",
-    title: "Creality SPARKX i7 Color Combo",
-    eyebrow: "Beginner four-color printer",
-    reason: "Tom's Hardware's beginner pick. Check that the listing is the Color Combo with the CFS Lite unit, not the printer alone.",
-    url: "https://www.amazon.com/s?k=Creality+SPARKX+i7+3D+printer",
-  },
-  "elegoo-centauri-2-combo": {
-    id: "elegoo-centauri-2-combo",
-    title: "Elegoo Centauri 2 Combo",
-    eyebrow: "Budget Core XY printer",
-    reason: "Open-frame Core XY with four-color printing. It has no camera, lighting or enclosure; check stock and the ship date before ordering.",
-    url: "https://www.amazon.com/s?k=Elegoo+Centauri+2+Combo+3D+printer",
-  },
   "bambu-x2d": {
     id: "bambu-x2d",
     title: "Bambu Lab X2D",
@@ -246,13 +232,6 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
     eyebrow: "Add-on enclosure",
     reason: "A fabric or panel box that goes over an open-frame printer. Compare the inside dimensions with your printer at full bed travel, and check where the spool and cables go.",
     url: "https://www.amazon.com/s?k=3D+printer+enclosure+tent",
-  },
-  "heat-set-insert-kit": {
-    id: "heat-set-insert-kit",
-    title: "Heat-set threaded insert kit",
-    eyebrow: "Stronger assemblies",
-    reason: "Brass inserts that melt into a printed hole so parts can be bolted together repeatedly. Check the thread sizes included.",
-    url: "https://www.amazon.com/s?k=heat+set+insert+kit+M3+brass+3D+printing",
   },
 };
 
@@ -381,7 +360,7 @@ export const RELATED_CONTENT: { path: string; links: RelatedLink[] }[] = [
   {
     path: "/guides/upcoming-3d-printers-2027",
     links: [
-      related("/guides/which-3d-printer-to-buy", "What to buy today", "Tested printers in three price tiers."),
+      related("/guides/which-3d-printer-to-buy", "What to buy today", "Reviewer-tested printers in three price tiers."),
       related("/tools/ams-purge-waste-calculator", "Measure purge waste", "See what a tool changer would save you."),
       related("/guides/reduce-ams-purge-waste", "Cut purge waste now", "Seven changes for the printer you have."),
     ],

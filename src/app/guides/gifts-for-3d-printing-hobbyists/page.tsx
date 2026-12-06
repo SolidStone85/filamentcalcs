@@ -128,7 +128,7 @@ const LARGER: Gift[] = [
 
 function GiftTable({ gifts, caption }: { gifts: Gift[]; caption: string }) {
   return (
-    <div className="overflow-x-auto rounded-xl border">
+    <div className="fc-wide-table overflow-x-auto rounded-xl border">
       <table className="min-w-[42rem]">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -181,7 +181,7 @@ export default function GuidePage() {
   return (
     <GuideShell
       guide={guide}
-      reviewedLabel="Published December 5, 2026 (UTC)"
+      reviewedLabel="Published December 5, 2026 (UTC); dollar figures are the prices Tom's Hardware listed in December 2025"
       shortAnswer={[
         "Safest gifts: hand tools and dry storage. Flush cutters, a deburring tool, calipers, a scale and silica gel work with every filament printer.",
         "Before buying anything that touches the printer, find out the exact model. Plates, nozzles and color units only fit the machine they were made for.",
@@ -257,7 +257,7 @@ export default function GuidePage() {
 
       <h2 id="medium">Medium gifts: measuring and storing</h2>
       <GiftTable gifts={MEDIUM} caption="Medium gifts for 3D printing hobbyists" />
-      <AmazonLinkNote />
+      <AmazonLinkNote short />
       <p>
         On the{" "}
         <a href={PRUSA_TOOLS} rel="noopener noreferrer" target="_blank">Prusa forum</a>,
@@ -274,7 +274,7 @@ export default function GuidePage() {
 
       <h2 id="larger">Larger gifts</h2>
       <GiftTable gifts={LARGER} caption="Larger gifts for 3D printing hobbyists" />
-      <AmazonLinkNote />
+      <AmazonLinkNote short />
       <p>
         A dryer is the most broadly useful of these. Check the temperature it
         reaches against the materials they print; the{" "}
@@ -288,8 +288,8 @@ export default function GuidePage() {
       <p>
         Filament always gets used. Match the diameter and the material they
         already print, and choose a color or finish they would not buy for
-        themselves: silk, matte or a gradient. Two or three spools of plain
-        PLA is a generous gift for well under the price of a dryer. The{" "}
+        themselves: silk, matte or a gradient. Two spools of plain PLA is a
+        generous gift for less than the price of a dryer. The{" "}
         <Link href="/guides/cheap-vs-premium-filament">filament buying guide</Link>{" "}
         names spools that reviewers rate at each price.
       </p>

@@ -141,7 +141,7 @@ export default function GuidePage() {
   return (
     <GuideShell
       guide={guide}
-      reviewedLabel="Published December 5, 2026 (UTC); prices read December 5, 2026"
+      reviewedLabel="Published December 5, 2026 (UTC); store prices read December 5, 2026, others as listed by Tom's Hardware in June 2026"
       shortAnswer={[
         `On a ${PRINT_GRAMS} g print, a ${usd(CHEAPEST)} spool and a ${usd(DEAREST)} spool differ by about ${Math.round((perPrint(DEAREST) - perPrint(CHEAPEST)) * 100)} cents. The gap is real over many kilograms and small on any one part.`,
         "For everyday PLA prints, a budget spool from a known brand is fine. Reviewers rate several under $20 per kilogram.",
@@ -211,7 +211,7 @@ export default function GuidePage() {
         are for a 1 kg spool of 1.75 mm filament and were read where the
         second column says.
       </p>
-      <div className="overflow-x-auto rounded-xl border">
+      <div className="fc-wide-table overflow-x-auto rounded-xl border">
         <table className="min-w-[42rem]">
           <caption className="sr-only">Filament spools by price with cost for a 50 gram print</caption>
           <thead>

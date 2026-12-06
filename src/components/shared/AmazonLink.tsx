@@ -29,7 +29,15 @@ export function AmazonLink({ search, children = "Search Amazon" }: Props) {
 }
 
 // One line that sits under any table using AmazonLink.
-export function AmazonLinkNote() {
+export function AmazonLinkNote({ short = false }: { short?: boolean }) {
+  if (short) {
+    return (
+      <p className="text-xs leading-5 text-muted-foreground">
+        Amazon links are affiliate links (as an Amazon Associate I earn from
+        qualifying purchases).
+      </p>
+    );
+  }
   return (
     <p className="text-xs leading-5 text-muted-foreground">
       Amazon links are affiliate links and open a search on Amazon.com. As an

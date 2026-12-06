@@ -30,13 +30,16 @@ const ELEGOO_CENTAURI = "https://us.elegoo.com/products/centauri-2-combo";
 const ANYCUBIC_KOBRA = "https://store.anycubic.com/products/kobra-x";
 const CREALITY_SPARKX = "https://store.creality.com/products/sparkx-i7-3d-printer";
 const SNAPMAKER_U1 = "https://us.snapmaker.com/products/snapmaker-u1-3d-printer";
+const TH_INDX = "https://www.tomshardware.com/3d-printing/prusa-core-one-plus-indx-review";
+const TH_CORE_L = "https://www.tomshardware.com/3d-printing/prusa-core-one-l-plus-review";
+const NATIVES_H3C = "https://www.3dnatives.com/en/bambu-lab-h3c-03112026/";
 const FABBALOO_P3C = "https://www.fabbaloo.com/?p=242344";
 const ALL3DP_INDX = "https://all3dp.com/6/prusas-core-one-gen-2-with-indx-is-available-assembled-now/";
 const FORUM_STARTER = "https://forum.bambulab.com/t/best-starter-printer/241987";
 const FORUM_TEEN = "https://forum.bambulab.com/t/what-printer-for-a-13-year-old/259195";
 
 const SOURCES: Source[] = [
-  { label: "Tom's Hardware: The Best 3D Printers for Home, Workshop or Business in 2026 (updated November 23, 2026)", url: TH_BEST, checked: CHECKED },
+  { label: "Tom's Hardware: The Best 3D Printers for Home, Workshop or Business in 2026", url: TH_BEST, checked: CHECKED },
   { label: "Tom's Hardware: Bambu Lab X2D review (April 14, 2026)", url: TH_X2D, checked: CHECKED },
   { label: "Tom's Hardware: Elegoo Centauri 2 Combo review (August 21, 2026)", url: TH_CENTAURI, checked: CHECKED },
   { label: "Tom's Hardware: Anycubic Kobra X review (February 5, 2026)", url: TH_KOBRA, checked: CHECKED },
@@ -51,6 +54,9 @@ const SOURCES: Source[] = [
   { label: "Snapmaker US store: Snapmaker U1", url: SNAPMAKER_U1, checked: CHECKED },
   { label: "Fabbaloo: Bambu Lab Actually Announces the P3C 3D Printer (November 25, 2026)", url: FABBALOO_P3C, checked: CHECKED },
   { label: "All3DP: Prusa's Core One Gen 2 with INDX is available assembled now (August 25, 2026)", url: ALL3DP_INDX, checked: CHECKED },
+  { label: "Tom's Hardware: Prusa CORE One+ INDX review (September 20, 2026)", url: TH_INDX, checked: "2026-12-06" },
+  { label: "Tom's Hardware: Prusa CORE One L+ review (September 18, 2026)", url: TH_CORE_L, checked: "2026-12-06" },
+  { label: "3Dnatives: Bambu Lab H3C Launches With 9 PrintTools for $2,499 (November 3, 2026)", url: NATIVES_H3C, checked: "2026-12-06" },
   { label: "Bambu Lab Community Forum: Best starter printer?", url: FORUM_STARTER, checked: CHECKED },
   { label: "Bambu Lab Community Forum: What printer for a 13 year old?", url: FORUM_TEEN, checked: CHECKED },
 ];
@@ -169,7 +175,7 @@ const PREMIUM: Row[] = [
   },
   {
     name: "Prusa CORE One L+",
-    source: TH_BEST,
+    source: TH_CORE_L,
     price: "$1,999 assembled",
     build: "300 × 300 × 330",
     color: "One color; INDX upgrade available",
@@ -185,7 +191,7 @@ const PREMIUM: Row[] = [
 
 function PrinterTable({ rows, caption }: { rows: Row[]; caption: string }) {
   return (
-    <div className="overflow-x-auto rounded-xl border">
+    <div className="fc-wide-table overflow-x-auto rounded-xl border">
       <table className="min-w-[42rem]">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -252,8 +258,8 @@ export default function GuidePage() {
       shortAnswer={[
         "Around $200 to $320 now buys a printer that levels itself and, in three of the four budget picks, prints four colors. Start there unless you already know you need more.",
         "Spend $650 to $900 if you need an enclosure and heated chamber for ABS, ASA or nylon, a 320 mm bed, or a tool changer that wastes less filament on color prints.",
-        "Above $1,100 you are paying for size, more tools per print, or a printer that works fully offline. Few hobby prints need it.",
-        "This site has not tested these printers. The picks come from Tom's Hardware's hands-on reviews, with prices re-read on each maker's store.",
+        "Above $1,100 you are paying for a bigger build or more tools per print. Few hobby prints need it.",
+        "This site has not tested these printers. The picks come from Tom's Hardware's hands-on reviews, with prices re-read on the maker's store where the row links to one.",
       ]}
       contents={CONTENTS}
       faq={FAQ}
@@ -263,10 +269,10 @@ export default function GuidePage() {
       related={<RelatedContent pagePath={`/guides/${SLUG}`} className="mt-10" />}
     >
       <p>
-        &ldquo;Which printer should I buy?&rdquo; is the question asked most
-        often in every 3D printing community, and the honest answer changes
-        with your budget and what you want to make. This page sorts thirteen
-        current filament printers into three price tiers so you can see what
+        &ldquo;Which printer should I buy?&rdquo; comes up constantly on
+        3D printing forums, and the honest answer changes with your budget
+        and what you want to make. This page sorts fourteen current filament
+        printers into three price tiers so you can see what
         each step up actually adds.
       </p>
 
@@ -293,9 +299,13 @@ export default function GuidePage() {
       <h2 id="method">How this list was put together</h2>
       <p>
         Filament Calcs does not test printers. The shortlist is taken from{" "}
-        <a href={TH_BEST} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s best 3D printers list</a>,
-        updated November 23, 2026, whose writers say they review and test
-        every printer in their own workshop. The A1 mini is added because it
+        <a href={TH_BEST} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s best 3D printers list</a>{" "}
+        and from its individual reviews, which are linked from each row.
+        Its writers say they review and test every printer in their own
+        workshop. A few printers here are not on that list: the Centauri 2
+        Combo and the two Prusa models have their own Tom&apos;s Hardware
+        reviews, and the P3C and H3C are too new, so those rows rest on launch
+        coverage and say so. The A1 mini is added because it
         is the printer owners recommend most often and it already anchors
         this site&apos;s{" "}
         <Link href="/guides/best-3d-printer-under-300">$300 budget guide</Link>.
@@ -326,9 +336,11 @@ export default function GuidePage() {
         spool holder guide makes loading awkward.
       </p>
       <p>
-        <strong>Elegoo Centauri 2 Combo.</strong>{" "}Tom&apos;s Hardware&apos;s
-        best budget pick: an open-frame Core XY machine with a 350 °C nozzle
-        and four-color feeder. The reviewer&apos;s drawbacks are no camera, no
+        <strong>Elegoo Centauri 2 Combo.</strong>{" "}An open-frame Core XY
+        machine with a 350 °C nozzle and four-color feeder.{" "}
+        <a href={TH_CENTAURI} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s August 2026 review</a>{" "}
+        gave it no award but called it &ldquo;a very good four-color, Core XY
+        printer&rdquo; that needs no cloud account. The reviewer&apos;s drawbacks are no camera, no
         lighting, spool holders that do not suit many spools and a cold plate
         that is not sticky enough. Elegoo&apos;s US store listed it as a
         pre-order shipping January 20, 2027 when checked, so it is not the
@@ -344,7 +356,7 @@ export default function GuidePage() {
 
       <h2 id="mid-range">Mid-range: about $650 to $900</h2>
       <PrinterTable rows={MID} caption="Mid-range 3D printers with price, build volume and color capability" />
-      <AmazonLinkNote />
+      <AmazonLinkNote short />
       <p>
         <strong>Bambu Lab X2D.</strong>{" "}Tom&apos;s Hardware&apos;s best overall
         printer. It is enclosed, has two nozzles and, according to Bambu,
@@ -377,7 +389,7 @@ export default function GuidePage() {
 
       <h2 id="premium">Premium: $1,100 and up</h2>
       <PrinterTable rows={PREMIUM} caption="Premium 3D printers with price, build volume and color capability" />
-      <AmazonLinkNote />
+      <AmazonLinkNote short />
       <p>
         <strong>Sovol SV08 Max.</strong>{" "}A 500 mm cube for helmets and props.
         Tom&apos;s Hardware warns that it is loud, takes hours to assemble and
@@ -394,16 +406,21 @@ export default function GuidePage() {
       </p>
       <p>
         <strong>Prusa CORE One+ with INDX and CORE One L+.</strong>{" "}Prusa&apos;s
-        machines run fully offline and are open source. Tom&apos;s Hardware
-        found the INDX version the fastest, least wasteful tool changer it had
-        tested, and lists its usable build volume as 248 × 205 × 270 mm.
+        machines can run fully offline. In the{" "}
+        <a href={TH_INDX} rel="noopener noreferrer" target="_blank">September 2026 INDX review</a>,
+        the Tom&apos;s Hardware reviewer wrote that it &ldquo;was faster and
+        less wasteful than any other toolchanger in the workshop&rdquo;, and
+        lists its build volume as 248 × 205 × 270 mm. The larger{" "}
+        <a href={TH_CORE_L} rel="noopener noreferrer" target="_blank">CORE One L+</a>{" "}
+        prints one color out of the box and takes the INDX kit as an upgrade.
         The price is the catch, and new INDX orders have a wait.
       </p>
       <p>
         <strong>Bambu Lab H2C and H3C.</strong>{" "}Large enclosed machines from
-        $2,499. The H3C carries nine tools on an automatic rack and stands
-        about 40 inches tall. These are for people who already know why they
-        need them.
+        $2,499. The H3C launched on November 3, 2026 with nine tools, too
+        recently for the reviews used here, so its row comes from{" "}
+        <a href={NATIVES_H3C} rel="noopener noreferrer" target="_blank">launch coverage</a>.
+        These are for people who already know why they need them.
       </p>
 
       <h2 id="choose">Five questions that decide it</h2>
@@ -440,9 +457,8 @@ export default function GuidePage() {
       <p>
         A $299 printer is not a $299 hobby. You will buy filament in the
         first week, and color printing uses more of it than the model weighs.
-        Work out the running costs before choosing between tiers; a cheaper
-        printer plus ten spools often makes more than a dearer printer with
-        one.
+        Work out the running costs before choosing between tiers; the money
+        saved on a cheaper printer buys a lot of filament.
       </p>
       <ToolCallout slug="filament-cost-calculator" query="g=50&p=18&w=0&pm=kg">
         Price a typical 50 g print at your filament cost, then multiply by
@@ -470,7 +486,8 @@ export default function GuidePage() {
       <p>
         If you are still deciding whether to wait for a newer model, the{" "}
         <Link href="/guides/upcoming-3d-printers-2027">upcoming printers guide</Link>{" "}
-        lists what is announced for early 2027 and what is only rumor.
+        lists what is announced for early 2027 and what is only a regulatory
+        filing so far.
       </p>
     </GuideShell>
   );

@@ -117,8 +117,10 @@ export default function GuidePage() {
       <p>
         Cleaning rules differ by coating. Prusa allows acetone only on its
         smooth PEI sheet, at most about once a month, and never on textured or
-        satin sheets. Users on the Bambu Lab forum commonly recommend washing
-        a textured plate with dish soap and water between prints. Use the
+        satin sheets. Several owners in the{" "}
+        <a href={BAMBU_PETG_THREAD} rel="noopener noreferrer" target="_blank">Bambu Lab forum thread quoted above</a>{" "}
+        recommend washing a textured plate with dish soap and warm water
+        between prints. Use the
         instructions for the plate you own rather than a rule from another
         brand.
       </p>

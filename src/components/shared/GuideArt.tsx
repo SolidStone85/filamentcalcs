@@ -25,7 +25,7 @@ type Props = {
 const INK = "currentColor";
 const ACCENT = "var(--primary)";
 const LABEL = { fill: INK, fontSize: 13, fontWeight: 600 } as const;
-const NOTE = { fill: INK, fillOpacity: 0.62, fontSize: 11.5 } as const;
+const NOTE = { fill: INK, fillOpacity: 0.62, fontSize: 12.5 } as const;
 
 function Plate({ x, width, y = 140 }: { x: number; width: number; y?: number }) {
   return <rect x={x} y={y} width={width} height={7} rx={3.5} fill={INK} fillOpacity={0.22} />;
@@ -133,7 +133,7 @@ function SpoolLength() {
         fill="none"
       />
       <text x={196} y={166} {...LABEL} fontSize={15}>1 kg of 1.75 mm PLA is about 335 m</text>
-      <text x={196} y={184} {...NOTE}>Calculated at 1.24 g/cm³. Density varies by brand.</text>
+      <text x={196} y={184} {...NOTE}>At 1.24 g/cm³. Density varies by brand.</text>
     </>
   );
 }
@@ -229,9 +229,9 @@ function PrinterGlyph({ x, size, enclosed }: { x: number; size: number; enclosed
 
 function PrinterTiers() {
   const tiers = [
-    { cx: 82, size: 52, enclosed: false, label: "Budget", note: "$200 to $320", extra: "self-leveling, often 4 colors" },
+    { cx: 82, size: 52, enclosed: false, label: "Budget", note: "$200 to $320", extra: "levels itself, 4 colors" },
     { cx: 240, size: 70, enclosed: true, label: "Mid-range", note: "$650 to $900", extra: "enclosure or tool changer" },
-    { cx: 398, size: 88, enclosed: true, label: "Premium", note: "$1,100 and up", extra: "size, more tools, offline" },
+    { cx: 398, size: 88, enclosed: true, label: "Premium", note: "$1,100 and up", extra: "bigger build, more tools" },
   ];
   return (
     <>
@@ -276,8 +276,8 @@ function FilamentTiers() {
 
 function ReleaseStages() {
   const stages = [
-    { cx: 66, label: "Filing or leak", note: "nothing promised", solid: false },
-    { cx: 182, label: "Announced", note: "price may be missing", solid: false },
+    { cx: 66, label: "Filing or leak", note: "no promise", solid: false },
+    { cx: 182, label: "Announced", note: "price may change", solid: false },
     { cx: 298, label: "Pre-order", note: "dates can slip", solid: false },
     { cx: 414, label: "Shipping, reviewed", note: "safest time to buy", solid: true },
   ];

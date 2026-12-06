@@ -53,7 +53,7 @@ export function QuickCost({ className }: Props) {
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="quick-grams">Print weight (g)</Label>
-          <Input id="quick-grams" type="number" inputMode="decimal" min={0} placeholder="100" value={grams} onChange={(event) => setGrams(event.target.value)} className="font-mono text-base tabular-nums" />
+          <Input id="quick-grams" type="number" inputMode="decimal" min={0} placeholder="e.g. 100" value={grams} onChange={(event) => setGrams(event.target.value)} className="font-mono text-base tabular-nums placeholder:font-sans placeholder:text-muted-foreground/60" />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="quick-price">Price per kg ($)</Label>
@@ -66,7 +66,7 @@ export function QuickCost({ className }: Props) {
           {cost === null ? "-" : formatCurrency(cost, "USD")}
         </p>
         <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
-          {cost === null ? "Type the grams from your slicer." : "Material only, no extra waste added."}
+          {cost === null ? "Enter a print weight and a price per kg." : "Material only, no extra waste added."}
         </p>
       </div>
       <Link href={href} className={buttonVariants({ className: "mt-4 h-10 w-full" })}>

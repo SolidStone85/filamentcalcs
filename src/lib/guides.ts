@@ -37,7 +37,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "upcoming-3d-printers-2027",
     category: "buying",
-    title: "Upcoming 3D Printers for 2027: Announced, Priced and Shipping",
+    title: "Upcoming 3D Printers for 2027: Announced, Priced or Only Rumored",
     shortTitle: "Upcoming printers for 2027",
     description: "What is announced for early 2027 and what is only a filing: Bambu Lab P3C, Creality K3, QIDI Q3D, Prusa INDX and Elegoo Centauri X Ultra, with prices, dates and sources.",
     publishedAt: "2026-12-05", updatedAt: "2026-12-05", readMinutes: 7,
