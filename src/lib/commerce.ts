@@ -240,6 +240,13 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
     reason: "Beads change color when they are saturated, and can be dried and reused. Useful in any filament bin or bag.",
     url: "https://www.amazon.com/s?k=indicating+silica+gel+packets+rechargeable",
   },
+  "printer-enclosure-tent": {
+    id: "printer-enclosure-tent",
+    title: "3D printer enclosure tent",
+    eyebrow: "Add-on enclosure",
+    reason: "A fabric or panel box that goes over an open-frame printer. Compare the inside dimensions with your printer at full bed travel, and check where the spool and cables go.",
+    url: "https://www.amazon.com/s?k=3D+printer+enclosure+tent",
+  },
   "heat-set-insert-kit": {
     id: "heat-set-insert-kit",
     title: "Heat-set threaded insert kit",
@@ -253,6 +260,7 @@ export const AFFILIATE_PICKS: Record<string, string[]> = {
   "/guides/which-3d-printer-to-buy": ["bambu-a1-mini", "anycubic-kobra-x", "bambu-x2d", "qidi-plus5"],
   "/guides/cheap-vs-premium-filament": ["elegoo-pla-plus", "polymaker-polylite-petg", "filament-storage-bags", "digital-scale"],
   "/guides/upcoming-3d-printers-2027": ["anycubic-kobra-x", "bambu-x2d", "snapmaker-u1"],
+  "/guides/do-you-need-a-3d-printer-enclosure": ["printer-enclosure-tent", "bambu-x2d", "qidi-plus5"],
   "/guides/gifts-for-3d-printing-hobbyists": [
     "flush-cutters",
     "deburring-tool",
@@ -376,6 +384,14 @@ export const RELATED_CONTENT: { path: string; links: RelatedLink[] }[] = [
       related("/guides/which-3d-printer-to-buy", "What to buy today", "Tested printers in three price tiers."),
       related("/tools/ams-purge-waste-calculator", "Measure purge waste", "See what a tool changer would save you."),
       related("/guides/reduce-ams-purge-waste", "Cut purge waste now", "Seven changes for the printer you have."),
+    ],
+  },
+  {
+    path: "/guides/do-you-need-a-3d-printer-enclosure",
+    links: [
+      related("/guides/pla-vs-petg-vs-abs-vs-tpu", "Pick the material first", "The material decides whether you need a box."),
+      related("/guides/which-3d-printer-to-buy", "Enclosed printers by budget", "Which current models heat the chamber."),
+      related("/tools/material-comparison", "Compare heat limits", "See when PLA or PETG is not enough."),
     ],
   },
   {

@@ -12,7 +12,8 @@ export type GuideArtKind =
   | "printer-tiers"
   | "filament-tiers"
   | "release-stages"
-  | "gift-sizes";
+  | "gift-sizes"
+  | "enclosure";
 
 type Props = {
   kind: GuideArtKind;
@@ -319,6 +320,36 @@ function GiftSizes() {
   );
 }
 
+function Enclosure() {
+  const frame = (x: number, closed: boolean) => (
+    <g>
+      {closed ? <rect x={x - 12} y={38} width={164} height={104} rx={8} fill={ACCENT} fillOpacity={0.1} stroke={ACCENT} strokeWidth={1.75} /> : null}
+      <path d={`M${x + 12} 132 V56 H${x + 128} V132`} fill="none" stroke={INK} strokeOpacity={0.55} strokeWidth={2} strokeLinejoin="round" />
+      <rect x={x + 12} y={64} width={116} height={4} rx={2} fill={INK} fillOpacity={0.3} />
+      <path d={`M${x + 62} 68 h16 l-4 14 h-8 Z`} fill={ACCENT} />
+      <rect x={x + 44} y={98} width={52} height={22} rx={3} fill={ACCENT} fillOpacity={0.35} stroke={ACCENT} strokeWidth={1.25} />
+      <rect x={x + 22} y={120} width={96} height={6} rx={3} fill={INK} fillOpacity={0.4} />
+      {closed ? null : (
+        <g stroke={INK} strokeOpacity={0.4} strokeWidth={1.5} strokeLinecap="round" fill="none">
+          <path d={`M${x - 16} 84 h20`} />
+          <path d={`M${x - 22} 100 h24`} />
+          <path d={`M${x - 16} 116 h20`} />
+        </g>
+      )}
+    </g>
+  );
+  return (
+    <>
+      {frame(50, false)}
+      {frame(290, true)}
+      <text x={120} y={164} textAnchor="middle" {...LABEL}>Open frame</text>
+      <text x={120} y={180} textAnchor="middle" {...NOTE}>fine for PLA and PETG</text>
+      <text x={360} y={164} textAnchor="middle" {...LABEL}>Enclosed</text>
+      <text x={360} y={180} textAnchor="middle" {...NOTE}>needed for ABS and ASA</text>
+    </>
+  );
+}
+
 const ART: Record<GuideArtKind, { label: string; box?: string; draw: () => ReactNode }> = {
   "first-layer": { box: "0 34 480 162", label: "Three nozzle heights over a build plate: too high, about right and too low.", draw: FirstLayer },
   petg: { box: "0 34 480 162", label: "Two pairs of printed towers: one with strings and blobs between them, one clean.", draw: Petg },
@@ -329,6 +360,7 @@ const ART: Record<GuideArtKind, { label: string; box?: string; draw: () => React
   "filament-tiers": { box: "0 26 480 156", label: "A 14 dollar spool and a 30 dollar spool. A 50 gram print costs 70 cents from one and 1 dollar 50 from the other, 80 cents apart.", draw: FilamentTiers },
   "release-stages": { box: "0 40 480 108", label: "Four stages of a printer launch: filing or leak, announced, pre-order, then shipping and reviewed, the safest time to buy.", draw: ReleaseStages },
   "gift-sizes": { box: "0 32 480 160", label: "Three gift tags: small gifts such as flush cutters, medium gifts such as calipers and a scale, larger gifts such as a filament dryer.", draw: GiftSizes },
+  enclosure: { box: "0 26 480 166", label: "Two printers: an open-frame printer, fine for PLA and PETG, and an enclosed printer, needed for ABS and ASA.", draw: Enclosure },
   pricing: { box: "0 6 480 166", label: "A bar splitting a 17 dollar 67 cent price into material, power and wear, failed prints, time and profit.", draw: Pricing },
 };
 

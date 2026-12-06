@@ -44,6 +44,15 @@ export const GUIDES: Guide[] = [
     relatedToolSlugs: ["ams-purge-waste-calculator", "filament-cost-calculator"],
   },
   {
+    slug: "do-you-need-a-3d-printer-enclosure",
+    category: "buying",
+    title: "Do You Need an Enclosure for Your 3D Printer?",
+    shortTitle: "Do you need an enclosure?",
+    description: "PLA and PETG print fine in the open, and a closed box can make PLA worse. ABS and ASA need one. See what makers say by material, plus air quality and cheaper options.",
+    publishedAt: "2026-12-05", updatedAt: "2026-12-05", readMinutes: 6,
+    relatedToolSlugs: ["material-comparison", "failure-rate-calculator", "electricity-cost-calculator"],
+  },
+  {
     slug: "gifts-for-3d-printing-hobbyists",
     category: "buying",
     title: "Gifts for Someone Who 3D Prints: Ideas From $9 to $70",

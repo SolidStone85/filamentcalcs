@@ -12,6 +12,11 @@ import { SITE } from "@/lib/tools";
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
+  // "optional" never swaps a font in after the first paint, so a slow
+  // connection cannot re-wrap a heading and push the page down.
+  display: "optional",
+  // If Inter is not there yet, stay on a clean system sans-serif.
+  fallback: ["system-ui", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
