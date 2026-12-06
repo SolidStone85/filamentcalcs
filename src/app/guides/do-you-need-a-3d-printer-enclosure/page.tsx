@@ -82,7 +82,7 @@ export default function GuidePage() {
         "For PLA and PETG, no. They print well on an open printer, and a closed warm box can make PLA overhangs worse.",
         "For ABS and ASA, yes. Prusa lists an enclosure as a requirement for ABS and as necessary for large ASA parts.",
         "An enclosure also helps in a cold or drafty room, and it is one of the controls health agencies recommend for printer emissions, together with ventilation.",
-        "You can buy an enclosed printer, put a tent over the one you have, or use a draft shield in the slicer as a stopgap.",
+        "You can buy an enclosed printer, put a tent over the one you have, or use a draft shield in the slicer as a stopgap. Before enclosing a printer you own, check that its maker supports it: some need the power supply or electronics kept outside the warm space.",
       ]}
       contents={CONTENTS}
       faq={FAQ}

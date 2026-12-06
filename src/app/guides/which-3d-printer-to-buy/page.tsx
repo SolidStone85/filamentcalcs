@@ -27,7 +27,10 @@ const BAMBU_X2D = "https://blog.bambulab.com/xcellence-made-simple-bambu-lab-pre
 const BAMBU_A1_MINI = "https://us.store.bambulab.com/products/a1-mini";
 const TRACKER_A1_MINI = "https://www.tinkersignal.com/price-tracker/bambu-lab/a1-mini/";
 const ELEGOO_CENTAURI = "https://us.elegoo.com/products/centauri-2-combo";
-const ANYCUBIC_KOBRA = "https://store.anycubic.com/products/kobra-x";
+const ANYCUBIC_KOBRA = "https://us.anycubic3d.com/products/kobra-x";
+const FLASHFORGE_COMPARE = "https://www.flashforge.com/pages/compare-3d-printers";
+const TRACKER_H2C = "https://www.tinkersignal.com/price-tracker/bambu-lab/h2c/";
+const TH_P3C = "https://www.tomshardware.com/3d-printing/bambu-lab-p3c-review";
 const CREALITY_SPARKX = "https://store.creality.com/products/sparkx-i7-3d-printer";
 const SNAPMAKER_U1 = "https://us.snapmaker.com/products/snapmaker-u1-3d-printer";
 const TH_INDX = "https://www.tomshardware.com/3d-printing/prusa-core-one-plus-indx-review";
@@ -39,7 +42,7 @@ const FORUM_STARTER = "https://forum.bambulab.com/t/best-starter-printer/241987"
 const FORUM_TEEN = "https://forum.bambulab.com/t/what-printer-for-a-13-year-old/259195";
 
 const SOURCES: Source[] = [
-  { label: "Tom's Hardware: The Best 3D Printers for Home, Workshop or Business in 2026", url: TH_BEST, checked: CHECKED },
+  { label: "Tom's Hardware: The Best 3D Printers for Home, Workshop or Business in 2026 (updated November 23, 2026)", url: TH_BEST, checked: CHECKED },
   { label: "Tom's Hardware: Bambu Lab X2D review (April 14, 2026)", url: TH_X2D, checked: CHECKED },
   { label: "Tom's Hardware: Elegoo Centauri 2 Combo review (August 21, 2026)", url: TH_CENTAURI, checked: CHECKED },
   { label: "Tom's Hardware: Anycubic Kobra X review (February 5, 2026)", url: TH_KOBRA, checked: CHECKED },
@@ -49,7 +52,10 @@ const SOURCES: Source[] = [
   { label: "Bambu Lab US store: A1 mini", url: BAMBU_A1_MINI, checked: CHECKED },
   { label: "TinkerSignal: Bambu Lab A1 mini price history", url: TRACKER_A1_MINI, checked: CHECKED },
   { label: "Elegoo US store: Centauri 2 Combo", url: ELEGOO_CENTAURI, checked: CHECKED },
-  { label: "Anycubic store: Kobra X", url: ANYCUBIC_KOBRA, checked: CHECKED },
+  { label: "Anycubic US store: Kobra X", url: ANYCUBIC_KOBRA, checked: "2026-12-06" },
+  { label: "Flashforge: printer comparison page with Creator 5 price", url: FLASHFORGE_COMPARE, checked: "2026-12-06" },
+  { label: "TinkerSignal: Bambu Lab H2C price history", url: TRACKER_H2C, checked: "2026-12-06" },
+  { label: "Tom's Hardware: Bambu Lab P3C review (November 24, 2026)", url: TH_P3C, checked: "2026-12-06" },
   { label: "Creality store: SPARKX i7", url: CREALITY_SPARKX, checked: CHECKED },
   { label: "Snapmaker US store: Snapmaker U1", url: SNAPMAKER_U1, checked: CHECKED },
   { label: "Fabbaloo: Bambu Lab Actually Announces the P3C 3D Printer (November 25, 2026)", url: FABBALOO_P3C, checked: CHECKED },
@@ -92,7 +98,7 @@ const BUDGET: Row[] = [
   {
     name: "Anycubic Kobra X",
     source: ANYCUBIC_KOBRA,
-    price: "$299 ($399 regular)",
+    price: "$279 ($399 regular)",
     build: "260 × 260 × 260",
     color: "Four colors built in",
     amazon: "Anycubic Kobra X 3D printer",
@@ -134,8 +140,8 @@ const MID: Row[] = [
   },
   {
     name: "Flashforge Creator 5",
-    source: TH_BEST,
-    price: "$699",
+    source: FLASHFORGE_COMPARE,
+    price: "From $499 in a sale to Dec 25 ($699 when reviewed)",
     build: "256 × 256 × 256",
     color: "Four toolheads",
     amazon: "Flashforge Creator 5 3D printer",
@@ -181,11 +187,18 @@ const PREMIUM: Row[] = [
     color: "One color; INDX upgrade available",
   },
   {
-    name: "Bambu Lab H2C / H3C",
-    source: TH_BEST,
-    price: "From $2,499",
-    build: "325 × 320 × 320 / 330 × 320 × 325",
-    color: "Nozzle changer / nine-tool changer",
+    name: "Bambu Lab H2C",
+    source: TRACKER_H2C,
+    price: "$1,999 with AMS 2 Pro, per a price tracker",
+    build: "325 × 320 × 320",
+    color: "Nozzle changer",
+  },
+  {
+    name: "Bambu Lab H3C",
+    source: NATIVES_H3C,
+    price: "$2,499 Combo",
+    build: "330 × 320 × 325",
+    color: "Nine-tool changer",
   },
 ];
 
@@ -254,10 +267,10 @@ export default function GuidePage() {
   return (
     <GuideShell
       guide={guide}
-      reviewedLabel="Published December 5, 2026 (UTC); prices read December 5, 2026"
+      reviewedLabel="Published December 5, 2026 (UTC); corrected December 6, 2026; prices read December 5 and 6, 2026"
       shortAnswer={[
         "Around $200 to $320 now buys a printer that levels itself and, in three of the four budget picks, prints four colors. Start there unless you already know you need more.",
-        "Spend $650 to $900 if you need an enclosure and heated chamber for ABS, ASA or nylon, a 320 mm bed, or a tool changer that wastes less filament on color prints.",
+        "Spend $650 to $900 if you need an enclosure and heated chamber for ABS, ASA or nylon, a 320 mm bed, or a tool changer that wastes less filament on color prints. One tool changer, the Flashforge Creator 5, was on sale from $499 when checked.",
         "Above $1,100 you are paying for a bigger build or more tools per print. Few hobby prints need it.",
         "This site has not tested these printers. The picks come from Tom's Hardware's hands-on reviews, with prices re-read on the maker's store where the row links to one.",
       ]}
@@ -299,21 +312,20 @@ export default function GuidePage() {
       <h2 id="method">How this list was put together</h2>
       <p>
         Filament Calcs does not test printers. The shortlist is taken from{" "}
-        <a href={TH_BEST} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s best 3D printers list</a>{" "}
-        and from its individual reviews, which are linked from each row.
-        Its writers say they review and test every printer in their own
-        workshop. A few printers here are not on that list: the Centauri 2
-        Combo and the two Prusa models have their own Tom&apos;s Hardware
-        reviews, and the P3C and H3C are too new, so those rows rest on launch
-        coverage and say so. The A1 mini is added because it
-        is the printer owners recommend most often and it already anchors
-        this site&apos;s{" "}
+        <a href={TH_BEST} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s best 3D printers list</a>,
+        updated November 23, 2026, and from its individual reviews. Its
+        writers say they review and test every printer in their own workshop.
+        Two printers here are not on that list. The Bambu Lab P3C launched
+        a day after the update and has its own Tom&apos;s Hardware review.
+        The A1 mini is added because several owners in the two Bambu Lab
+        forum threads quoted above recommended the A1 or A1 mini to
+        beginners, and it already anchors this site&apos;s{" "}
         <Link href="/guides/best-3d-printer-under-300">$300 budget guide</Link>.
       </p>
       <p>
-        Prices were read on December 5, 2026 from each maker&apos;s own US
-        store where the row links to one, and from the dated review where it
-        does not. They are before tax and shipping. Sale prices come and go,
+        Prices were read on December 5 and 6, 2026 from each maker&apos;s own
+        US store where the row links to one, and from the dated review or
+        price tracker where it does not. They are before tax and shipping. Sale prices come and go,
         so use them to see which tier a printer sits in, then check the store.
       </p>
 
@@ -330,17 +342,20 @@ export default function GuidePage() {
       </p>
       <p>
         <strong>Anycubic Kobra X.</strong>{" "}Four-color printing is built into
-        the printer for $299 on Anycubic&apos;s store. Tom&apos;s Hardware gave
+        the printer for $279 on Anycubic&apos;s US store, against a $399 regular
+        price. Tom&apos;s Hardware gave
         it an Editor&apos;s Choice badge and called it &ldquo;an excellent,
         entry-level four-color printer&rdquo;, with one listed drawback: the
         spool holder guide makes loading awkward.
       </p>
       <p>
         <strong>Elegoo Centauri 2 Combo.</strong>{" "}An open-frame Core XY
-        machine with a 350 °C nozzle and four-color feeder.{" "}
-        <a href={TH_CENTAURI} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s August 2026 review</a>{" "}
-        gave it no award but called it &ldquo;a very good four-color, Core XY
-        printer&rdquo; that needs no cloud account. The reviewer&apos;s drawbacks are no camera, no
+        machine with a 350 °C nozzle and four-color feeder. It is the
+        &ldquo;Best Budget 3D Printer&rdquo; on Tom&apos;s Hardware&apos;s
+        November 23 list, and its{" "}
+        <a href={TH_CENTAURI} rel="noopener noreferrer" target="_blank">August 2026 review</a>{" "}
+        called it &ldquo;a very good four-color, Core XY printer&rdquo; that
+        needs no cloud account. The reviewer&apos;s drawbacks are no camera, no
         lighting, spool holders that do not suit many spools and a cold plate
         that is not sticky enough. Elegoo&apos;s US store listed it as a
         pre-order shipping January 20, 2027 when checked, so it is not the
@@ -373,8 +388,11 @@ export default function GuidePage() {
         showed $699 against a $999 list price when checked.
       </p>
       <p>
-        <strong>Flashforge Creator 5.</strong>{" "}The cheapest tool changer in
-        the Tom&apos;s Hardware list at $699. It is open-frame, and the
+        <strong>Flashforge Creator 5.</strong>{" "}Tom&apos;s Hardware&apos;s
+        &ldquo;Best Budget Tool Changer&rdquo;, $699 when reviewed.{" "}
+        <a href={FLASHFORGE_COMPARE} rel="noopener noreferrer" target="_blank">Flashforge&apos;s own site</a>{" "}
+        advertised it from $499 in a sale ending December 25, 2026, which
+        makes it the cheapest tool changer here. It is open-frame, and the
         reviewer found nozzle changes difficult.
       </p>
       <p>
@@ -397,10 +415,12 @@ export default function GuidePage() {
       </p>
       <p>
         <strong>Bambu Lab P3C.</strong>{" "}Announced on November 24, 2026 as a
-        smaller tool changer with seven tool slots. It is too new for the
-        reviews used here, and{" "}
-        <a href={FABBALOO_P3C} rel="noopener noreferrer" target="_blank">Fabbaloo&apos;s report</a>{" "}
-        notes the chamber is not actively heated. It is covered in more
+        smaller tool changer with seven tool slots.{" "}
+        <a href={TH_P3C} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s review</a>{" "}
+        calls it &ldquo;a great place to start&rdquo; for an upgradable tool
+        changer on a smaller budget, and lists that it is really tall, that
+        loading filament is tedious and that changing tools is a pain. The
+        chamber is not actively heated. It is covered in more
         detail in the{" "}
         <Link href="/guides/upcoming-3d-printers-2027">upcoming printers guide</Link>.
       </p>
@@ -416,11 +436,15 @@ export default function GuidePage() {
         The price is the catch, and new INDX orders have a wait.
       </p>
       <p>
-        <strong>Bambu Lab H2C and H3C.</strong>{" "}Large enclosed machines from
-        $2,499. The H3C launched on November 3, 2026 with nine tools, too
-        recently for the reviews used here, so its row comes from{" "}
-        <a href={NATIVES_H3C} rel="noopener noreferrer" target="_blank">launch coverage</a>.
-        These are for people who already know why they need them.
+        <strong>Bambu Lab H2C and H3C.</strong>{" "}Large enclosed machines.
+        Tom&apos;s Hardware names the H2C its best professional printer and
+        the nine-tool H3C, launched November 3, 2026, its best tool changer.
+        A{" "}
+        <a href={TRACKER_H2C} rel="noopener noreferrer" target="_blank">price tracker</a>{" "}
+        showed the H2C at $1,999 with the AMS 2 Pro on Bambu&apos;s US store
+        from December 1, 2026, lower than the figure in the review list, so
+        check the store. The H3C Combo launched at $2,499. These are for
+        people who already know why they need them.
       </p>
 
       <h2 id="choose">Five questions that decide it</h2>

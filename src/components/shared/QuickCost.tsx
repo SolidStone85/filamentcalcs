@@ -69,7 +69,7 @@ export function QuickCost({ className }: Props) {
           {cost === null ? "Enter a print weight and a price per kg." : "Material only, no extra waste added."}
         </p>
       </div>
-      <Link href={href} className={buttonVariants({ className: "mt-4 h-10 w-full" })}>
+      <Link href={href} prefetch={false} className={buttonVariants({ className: "mt-4 h-10 w-full" })}>
         {ready ? "Open with these numbers" : "Open the full calculator"} <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </section>

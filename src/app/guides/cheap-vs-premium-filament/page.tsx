@@ -19,7 +19,7 @@ export const metadata = beginnerGuideMetadata(SLUG);
 
 const TH_FILAMENT = "https://www.tomshardware.com/best-picks/best-filaments-for-3d-printing";
 const PRUSAMENT = "https://www.prusa3d.com/product/prusament-pla-best-sellers-pack-4-1-free-t/";
-const ELEGOO_PLA = "https://www.elegoo.com/products/elegoo-pla-plus-3d-printer-filament-1-75mm-colored-1kg";
+const ELEGOO_PLA = "https://us.elegoo.com/products/elegoo-pla-plus-3d-printer-filament-1-75mm-colored-1kg";
 const POLYMAKER_PLA = "https://shop.polymaker.com/products/pla";
 const MH_BAMBU_PLA = "https://www.matterhackers.com/store/l/bambu-lab-pla-filament-175mm-1kg";
 const FORUM_BRANDS = "https://forum.bambulab.com/t/question-for-the-group-why-buy-bambu-filament-over-amazon-vendors/33642";
@@ -27,7 +27,7 @@ const FORUM_BRANDS = "https://forum.bambulab.com/t/question-for-the-group-why-bu
 const SOURCES: Source[] = [
   { label: "Tom's Hardware: Best Filaments for 3D Printing 2026 (updated June 18, 2026)", url: TH_FILAMENT, checked: CHECKED },
   { label: "Prusa Research: Prusament PLA product page (tolerance guarantee and per-spool data)", url: PRUSAMENT, checked: CHECKED },
-  { label: "Elegoo store: PLA Plus filament, 1.75 mm, 1 kg", url: ELEGOO_PLA, checked: CHECKED },
+  { label: "Elegoo US store: PLA Plus filament, 1.75 mm, 1 kg", url: ELEGOO_PLA, checked: "2026-12-06" },
   { label: "Polymaker store: Panchroma Basic PLA", url: POLYMAKER_PLA, checked: CHECKED },
   { label: "MatterHackers: Bambu Lab PLA filament listing (RFID note)", url: MH_BAMBU_PLA, checked: CHECKED },
   { label: "Bambu Lab Community Forum: Why buy Bambu filament over Amazon vendors", url: FORUM_BRANDS, checked: CHECKED },
@@ -58,8 +58,8 @@ const SPOOLS: Spool[] = [
   {
     name: "Elegoo PLA Plus",
     material: "PLA",
-    price: 13.99,
-    priceNote: "Elegoo store",
+    price: 14.99,
+    priceNote: "Elegoo US store, Dec 6",
     source: ELEGOO_PLA,
     verdict: "Tom's Hardware's best budget PLA on Amazon: strong, smooth prints. Limited colors.",
     amazon: "Elegoo PLA Plus filament 1.75mm 1kg",
@@ -125,11 +125,11 @@ const FAQ: GuideFaq[] = [
   },
   {
     q: "Do I have to use my printer brand's filament?",
-    a: "No. Printers in this hobby take standard 1.75 mm filament from any maker. A printer brand's own spools can add convenience, such as automatic recognition by its multi-spool unit, and the slicer already has a profile for them.",
+    a: "No. Most hobby printers take 1.75 mm filament from any maker; a few take 2.85 mm, so match the diameter printed on a spool you already use, and check that the spool itself fits your printer's holder or color unit. A printer brand's own spools can add convenience, such as automatic recognition by its multi-spool unit, and the slicer already has a profile for them.",
   },
   {
     q: "How much does filament add to the cost of a print?",
-    a: "Multiply the sliced weight by the spool price per gram. A 50 g print is about 70 cents from a $13.99 spool and $1.50 from a $29.99 spool. The filament cost calculator does this for any weight and price, and adds waste.",
+    a: "Multiply the sliced weight by the spool price per gram. A 50 g print is about 75 cents from a $14.99 spool and $1.50 from a $29.99 spool. The filament cost calculator does this for any weight and price, and adds waste.",
   },
   {
     q: "Are cardboard spools a problem?",
@@ -141,7 +141,7 @@ export default function GuidePage() {
   return (
     <GuideShell
       guide={guide}
-      reviewedLabel="Published December 5, 2026 (UTC); store prices read December 5, 2026, others as listed by Tom's Hardware in June 2026"
+      reviewedLabel="Published December 5, 2026 (UTC); corrected December 6, 2026; store prices read December 5 and 6, 2026, others as listed by Tom's Hardware in June 2026"
       shortAnswer={[
         `On a ${PRINT_GRAMS} g print, a ${usd(CHEAPEST)} spool and a ${usd(DEAREST)} spool differ by about ${Math.round((perPrint(DEAREST) - perPrint(CHEAPEST)) * 100)} cents. The gap is real over many kilograms and small on any one part.`,
         "For everyday PLA prints, a budget spool from a known brand is fine. Reviewers rate several under $20 per kilogram.",
@@ -151,13 +151,13 @@ export default function GuidePage() {
       contents={CONTENTS}
       faq={FAQ}
       sources={SOURCES}
-      art={<GuideArt kind="filament-tiers" caption="The same 50 g print from a $14 spool and a $30 spool. Illustration, using the prices in the table below rounded to the dollar." />}
+      art={<GuideArt kind="filament-tiers" caption="The same 50 g print from a $15 spool and a $30 spool. Illustration, using the prices in the table below rounded to the dollar." />}
       picks={<AffiliatePicks pagePath={`/guides/${SLUG}`} className="my-10" />}
       related={<RelatedContent pagePath={`/guides/${SLUG}`} className="mt-10" />}
     >
       <p>
         Filament is the cost that never stops, so it is natural to ask
-        whether the $14 spool is as good as the $30 one. For most prints the
+        whether the $15 spool is as good as the $30 one. For most prints the
         answer is yes. The cases where it is not are specific, and you can
         tell in advance which kind of print you are making.
       </p>
@@ -247,20 +247,20 @@ export default function GuidePage() {
       <AmazonLinkNote />
       <p>
         Prices move with sales and color. Tom&apos;s Hardware listed the
-        Elegoo spool at $16.99 in June; Elegoo&apos;s own store showed $13.99
-        when this page was checked.
+        Elegoo spool at $16.99 in June; Elegoo&apos;s US store showed $14.99
+        on December 6, 2026.
       </p>
 
       <h2 id="premium-buys">What the extra money buys</h2>
       <ul>
         <li>
-          <strong>A promise about diameter.</strong>{" "}Prusa states that it
-          guarantees ±0.02 mm on Prusament PLA, ±0.03 mm for blends, and
-          prints a QR code on every spool that opens that spool&apos;s
-          measured data. The Elegoo and Polymaker pages checked for this
-          guide list dimensional accuracy as a feature without publishing a
-          number. That does not mean their filament is worse, only that you
-          are not given a figure to hold them to.
+          <strong>Proof of the diameter, spool by spool.</strong>{" "}Prusa
+          states that it guarantees ±0.02 mm on Prusament PLA, ±0.03 mm for
+          blends, and prints a QR code on every spool that opens that
+          spool&apos;s measured data. Elegoo&apos;s PLA Plus page states
+          ±0.02 mm too, so the headline number is the same. What the premium
+          spool adds is the measurement record for the exact spool in your
+          hand.
         </li>
         <li>
           <strong>Color and finish.</strong>{" "}Specialty finishes often cost
