@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { GuideEyebrow } from "@/components/shared/GuideEyebrow";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { AuthorBio } from "@/components/shared/AuthorBio";
 import { AuthorByline } from "@/components/shared/AuthorByline";
@@ -48,9 +49,7 @@ export default function GuidePage() {
       />
 
       <header className="space-y-3">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">
-          Guide · {guide.readMinutes} min read
-        </p>
+        <GuideEyebrow guide={guide} />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl">
           <Highlight3D>{guide.title}</Highlight3D>
         </h1>

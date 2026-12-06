@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { CalculatorFallback } from "@/components/shared/CalculatorFallback";
+import { ToolEyebrow } from "@/components/shared/ToolEyebrow";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { Highlight3D } from "@/components/shared/Highlight3D";
 import { MATERIAL_DATASHEETS } from "@/lib/presets/materialDatasheets";
@@ -79,6 +81,7 @@ export default function FilamentLengthConverterPage() {
       />
 
       <header className="mb-6 max-w-3xl">
+        <ToolEyebrow slug="filament-length-converter" />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl">
           <Highlight3D>Filament Length to Weight Converter</Highlight3D>
         </h1>
@@ -89,7 +92,7 @@ export default function FilamentLengthConverterPage() {
         </p>
       </header>
 
-      <Suspense fallback={<div className="h-[400px]" />}>
+      <Suspense fallback={<CalculatorFallback slug="filament-length-converter" />}>
         <Calculator />
       </Suspense>
 

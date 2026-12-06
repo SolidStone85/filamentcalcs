@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { GuideEyebrow } from "@/components/shared/GuideEyebrow";
 import { AuthorBio } from "@/components/shared/AuthorBio";
 import { AuthorByline } from "@/components/shared/AuthorByline";
 import { Highlight3D } from "@/components/shared/Highlight3D";
@@ -53,9 +54,7 @@ export function BeginnerGuide({ guide, children, hero, process }: BeginnerGuideP
       />
 
       <header className="space-y-3">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">
-          Guide <span aria-hidden="true">|</span> {guide.readMinutes} min read
-        </p>
+        <GuideEyebrow guide={guide} />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl">
           <Highlight3D>{guide.title}</Highlight3D>
         </h1>

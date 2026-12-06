@@ -61,6 +61,8 @@ const affiliateComponent = read("src", "components", "shared", "AffiliatePicks.t
 const relatedComponent = read("src", "components", "shared", "RelatedContent.tsx");
 const footer = read("src", "components", "layout", "Footer.tsx");
 const homepage = read("src", "app", "page.tsx");
+const guideTile = read("src", "components", "shared", "GuideTile.tsx");
+const toolTile = read("src", "components", "shared", "ToolTile.tsx");
 const about = read("src", "app", "about", "page.tsx");
 const guidesIndex = read("src", "app", "guides", "page.tsx");
 const author = read("src", "lib", "author.ts");
@@ -132,9 +134,13 @@ for (const topPath of [
   "/tools/ams-purge-waste-calculator",
 ]) {
   const slug = topPath.split("/").pop();
+  // The homepage renders links through GuideTile and ToolTile; either an
+  // inline href or the tile component that builds it counts.
   const generatedLink = homepage.includes(`"${slug}"`) && (
-    (topPath.startsWith("/guides/") && homepage.includes('href={`/guides/${guide.slug}`}')) ||
-    (topPath.startsWith("/tools/") && homepage.includes('href={`/tools/${slug}`}'))
+    (topPath.startsWith("/guides/") && (homepage.includes('href={`/guides/${guide.slug}`}') ||
+      (homepage.includes("<GuideTile") && guideTile.includes('href={`/guides/${guide.slug}`}')))) ||
+    (topPath.startsWith("/tools/") && (homepage.includes('href={`/tools/${slug}`}') ||
+      (homepage.includes("<ToolTile") && toolTile.includes('href={`/tools/${slug}`}'))))
   );
   assert(homepage.includes(topPath) || generatedLink, `Homepage must link to top page ${topPath}`);
 }

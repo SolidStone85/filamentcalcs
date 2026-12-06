@@ -56,19 +56,19 @@
   --card-foreground: oklch(0.17 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.17 0 0);
-  --primary: oklch(0.52 0.12 210); /* deep cyan: 4.5:1+ on white for links and button labels */
+  --primary: var(--fc-accent-ink); /* deep ink shade of the page colour: 4.5:1+ on white */
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.965 0 0);
   --secondary-foreground: oklch(0.22 0 0);
   --muted: oklch(0.965 0 0);
   --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.94 0.05 210);
+  --accent: color-mix(in oklch, var(--fc-accent-ink) 12%, white);
   --accent-foreground: oklch(0.22 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0 0);
   --input: oklch(0.92 0 0);
-  --ring: oklch(0.52 0.12 210);
-  --chart-1: oklch(0.52 0.12 210);
+  --ring: var(--fc-accent-ink);
+  --chart-1: var(--fc-accent-ink);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
@@ -85,39 +85,40 @@
 }
 
 .dark {
-  /* Dark theme: layered matte black. Body is deepest, cards lift slightly,
-     borders add subtle contrast. Cyan accent pops against the neutrals. */
-  --background: oklch(0.1 0 0);           /* deep matte */
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.15 0 0);                /* lifted black, like brushed metal */
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.15 0 0);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.75 0.14 205);        /* bright cyan, readable on dark */
-  --primary-foreground: oklch(0.1 0 0);
-  --secondary: oklch(0.22 0 0);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.78 0 0); /* brightened from 0.7: body/secondary text was reading dim on the matte black */
-  --accent: oklch(0.28 0.05 205);         /* tinted dark accent for hover states */
-  --accent-foreground: oklch(0.98 0 0);
+  /* Dark theme: near-black print-bed base. Surfaces lift in small steps and
+     carry a faint cool tint so the neon accents read as light, not paint. */
+  color-scheme: dark;
+  --background: oklch(0.105 0.004 260);
+  --foreground: oklch(0.97 0.003 260);
+  --card: oklch(0.155 0.006 260);
+  --card-foreground: oklch(0.97 0.003 260);
+  --popover: oklch(0.17 0.006 260);
+  --popover-foreground: oklch(0.97 0.003 260);
+  --primary: var(--fc-accent);
+  --primary-foreground: oklch(0.13 0.01 260);
+  --secondary: oklch(0.215 0.006 260);
+  --secondary-foreground: oklch(0.97 0.003 260);
+  --muted: oklch(0.2 0.006 260);
+  --muted-foreground: oklch(0.775 0.008 260);
+  --accent: color-mix(in oklch, var(--fc-accent) 14%, oklch(0.2 0.006 260));
+  --accent-foreground: oklch(0.97 0.003 260);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.75 0.14 205);
-  --chart-1: oklch(0.75 0.14 205);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--fc-accent);
+  --chart-1: var(--fc-accent);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.12 0 0);
   --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.75 0.14 205);
+  --sidebar-primary: var(--fc-accent);
   --sidebar-primary-foreground: oklch(0.1 0 0);
   --sidebar-accent: oklch(0.2 0 0);
   --sidebar-accent-foreground: oklch(0.98 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.75 0.14 205);
+  --sidebar-ring: var(--fc-accent);
 }
 
 .workshop {
@@ -156,6 +157,81 @@
   --sidebar-ring: #00394b;
 }
 
+/* ---- Filament colours -------------------------------------------------
+   One colour per calculator, one per guide section (see src/lib/accents.ts).
+   --fc-accent is the neon shade for the dark theme; --fc-accent-ink is the
+   deep shade that keeps 4.5:1 on white. An element with data-accent recolours
+   itself; a page root with data-page-accent recolours the whole page,
+   including the glow behind the header. */
+:root {
+  --fc-accent: oklch(0.85 0.14 205);
+  --fc-accent-ink: oklch(0.49 0.12 210);
+}
+[data-accent="lime"],
+:root:has([data-page-accent="lime"]) {
+  --fc-accent: oklch(0.9 0.21 128);
+  --fc-accent-ink: oklch(0.5 0.15 135);
+}
+[data-accent="gold"],
+:root:has([data-page-accent="gold"]) {
+  --fc-accent: oklch(0.87 0.17 88);
+  --fc-accent-ink: oklch(0.5 0.12 78);
+}
+[data-accent="blue"],
+:root:has([data-page-accent="blue"]) {
+  --fc-accent: oklch(0.76 0.15 252);
+  --fc-accent-ink: oklch(0.48 0.19 260);
+}
+[data-accent="orange"],
+:root:has([data-page-accent="orange"]) {
+  --fc-accent: oklch(0.79 0.17 55);
+  --fc-accent-ink: oklch(0.53 0.16 48);
+}
+[data-accent="emerald"],
+:root:has([data-page-accent="emerald"]) {
+  --fc-accent: oklch(0.86 0.17 165);
+  --fc-accent-ink: oklch(0.48 0.12 165);
+}
+[data-accent="rose"],
+:root:has([data-page-accent="rose"]) {
+  --fc-accent: oklch(0.81 0.14 5);
+  --fc-accent-ink: oklch(0.5 0.19 5);
+}
+[data-accent="magenta"],
+:root:has([data-page-accent="magenta"]) {
+  --fc-accent: oklch(0.76 0.23 330);
+  --fc-accent-ink: oklch(0.5 0.24 330);
+}
+[data-accent="violet"],
+:root:has([data-page-accent="violet"]) {
+  --fc-accent: oklch(0.78 0.14 295);
+  --fc-accent-ink: oklch(0.48 0.2 295);
+}
+[data-accent="cyan"],
+:root:has([data-page-accent="cyan"]) {
+  --fc-accent: oklch(0.85 0.14 205);
+  --fc-accent-ink: oklch(0.49 0.12 210);
+}
+[data-accent="coral"],
+:root:has([data-page-accent="coral"]) {
+  --fc-accent: oklch(0.75 0.18 25);
+  --fc-accent-ink: oklch(0.53 0.2 27);
+}
+/* Re-declare the tokens that depend on the accent inside a local scope, so a
+   card on the homepage can carry its own colour. */
+[data-accent] {
+  --primary: var(--fc-accent-ink);
+  --ring: var(--fc-accent-ink);
+}
+.dark [data-accent] {
+  --primary: var(--fc-accent);
+  --ring: var(--fc-accent);
+}
+.workshop [data-accent] {
+  --primary: #00394b;
+  --ring: #00394b;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -177,36 +253,44 @@
   h1, h2, h3, h4 {
     text-wrap: balance;
   }
+  h1, h2 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
   p {
     text-wrap: pretty;
   }
 
   ::selection {
-    background-color: oklch(0.75 0.14 205 / 0.3);
+    background-color: color-mix(in oklch, var(--primary) 32%, transparent);
   }
 
-  /* Light mode: very faint neutral hex pattern. Same tile as dark mode so the
-     site feels consistent when toggling, but opacity is lower and stroke is
-     a cool gray so it recedes on white. Kept faint so calculator content has
-     clear visual priority. */
+  /* Light mode: very faint hex infill pattern in the page colour. */
   body {
     background-image:
-      url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%2322d3ee' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34'/%3E%3C/g%3E%3C/svg%3E");
-    background-attachment: fixed;
+      url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%2364748b' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: repeat;
   }
 
-  /* Dark mode: teal honeycomb + soft cyan "spotlight" at top. Same tile, more
-     contrast and brand color. Hex is 3D-print infill lore so this doubles as
-     a quiet brand move. */
+  /* Dark mode: flat near-black. The glow and infill pattern sit on a fixed
+     pseudo-element (see .dark body::before) so scrolling never repaints the
+     page background. */
   .dark body {
+    background-image: none;
+  }
+  .dark body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image:
-      radial-gradient(ellipse 900px 500px at 50% -10%,
-        oklch(0.22 0.06 205 / 0.7), transparent 70%),
-      url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%2322d3ee' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34'/%3E%3C/g%3E%3C/svg%3E");
-    background-attachment: fixed, fixed;
-    background-position: center top, 0 0;
+      radial-gradient(ellipse 70rem 26rem at 50% -8rem,
+        color-mix(in oklch, var(--fc-accent) 20%, transparent), transparent 70%),
+      url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: no-repeat, repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 22rem, transparent 46rem);
+    mask-image: linear-gradient(to bottom, #000 0, #000 22rem, transparent 46rem);
   }
 
   /* The Workshop option keeps the familiar quiet cube pattern over slate. */
@@ -214,34 +298,34 @@
     background-image:
       radial-gradient(ellipse 900px 500px at 50% -10%, rgb(255 255 255 / 22%), transparent 70%),
       url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%2300394b' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34'/%3E%3C/g%3E%3C/svg%3E");
-    background-attachment: fixed, fixed;
     background-position: center top, 0 0;
     background-repeat: no-repeat, repeat;
   }
 }
 
 @layer components {
-  /* Raised lettering preserves the site's 3D signature without animation. */
+  /* Raised lettering preserves the site's 3D signature without animation.
+     The extrusion is mixed from the page colour, so it follows each tool. */
   .text-3d {
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--primary);
     text-shadow:
-      0 1px 0 oklch(0.44 0.11 210),
-      0 2px 0 oklch(0.38 0.1 210),
-      0 3px 0 oklch(0.32 0.09 210),
-      0 4px 0 oklch(0.27 0.08 210),
+      0 1px 0 color-mix(in oklch, var(--primary) 86%, black),
+      0 2px 0 color-mix(in oklch, var(--primary) 72%, black),
+      0 3px 0 color-mix(in oklch, var(--primary) 58%, black),
+      0 4px 0 color-mix(in oklch, var(--primary) 46%, black),
       0 6px 8px oklch(0 0 0 / 0.16);
   }
 
   .dark .text-3d {
-    color: oklch(0.85 0.15 205);
     text-shadow:
-      0 1px 0 oklch(0.7 0.14 205),
-      0 2px 0 oklch(0.59 0.13 205),
-      0 3px 0 oklch(0.48 0.12 205),
-      0 4px 0 oklch(0.38 0.1 205),
-      0 6px 10px oklch(0 0 0 / 0.4);
+      0 1px 0 color-mix(in oklch, var(--primary) 80%, black),
+      0 2px 0 color-mix(in oklch, var(--primary) 64%, black),
+      0 3px 0 color-mix(in oklch, var(--primary) 50%, black),
+      0 4px 0 color-mix(in oklch, var(--primary) 38%, black),
+      0 6px 10px oklch(0 0 0 / 0.4),
+      0 0 28px color-mix(in oklch, var(--primary) 35%, transparent);
   }
 
   /* Solid calculator surfaces keep the inputs legible against the texture.
@@ -257,14 +341,21 @@
   }
 
   .dark .glass-card {
-    background-color: var(--card);
-    border-color: oklch(from var(--foreground) l c h / 0.13);
+    background-image: linear-gradient(
+      180deg,
+      oklch(1 0 0 / 0.035),
+      transparent 5rem
+    );
+    border-color: oklch(1 0 0 / 0.1);
     box-shadow:
-      inset 0 1px 0 oklch(from var(--foreground) l c h / 0.09),
-      0 1px 3px oklch(0 0 0 / 0.35),
-      0 12px 32px -16px oklch(0 0 0 / 0.5);
+      inset 0 1px 0 oklch(1 0 0 / 0.07),
+      0 1px 3px oklch(0 0 0 / 0.4),
+      0 16px 40px -20px oklch(0 0 0 / 0.7);
   }
 
+  .workshop .glass-card {
+    background-image: none;
+  }
 }
 
 /* ---- Interactive primitives (unlayered so :hover variants always emit) ---- */
@@ -272,31 +363,52 @@
    classes inside @layer components. Keeping these unlayered guarantees the
    styles reach the final CSS. */
 
+/* Primary buttons behave like a keycap: a solid ledge under the face that
+   collapses when pressed. Transform and shadow only, so the press costs no
+   layout work. */
 .fc-glow-strong {
-  transition: filter 150ms ease, box-shadow 200ms ease, transform 150ms ease,
-    background-color 150ms ease, border-color 150ms ease;
+  --fc-ledge: color-mix(in oklch, var(--primary) 58%, black);
+  box-shadow:
+    0 3px 0 0 var(--fc-ledge),
+    0 10px 18px -10px color-mix(in oklch, var(--primary) 70%, transparent);
+  transform: translateY(-1px);
+  transition:
+    transform 110ms cubic-bezier(0.3, 0.7, 0.4, 1),
+    box-shadow 110ms cubic-bezier(0.3, 0.7, 0.4, 1),
+    filter 150ms ease,
+    background-color 150ms ease;
 }
 .fc-glow-strong:hover:not(:disabled) {
-  filter: brightness(1.1);
-  box-shadow: 0 3px 8px -2px oklch(0 0 0 / 0.2);
-  transform: translateY(-1px);
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 0 0 var(--fc-ledge),
+    0 14px 22px -10px color-mix(in oklch, var(--primary) 80%, transparent);
 }
 .fc-glow-strong:active:not(:disabled) {
-  transform: translateY(1px);
-  filter: brightness(1.05);
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 0 var(--fc-ledge),
+    0 2px 6px -3px color-mix(in oklch, var(--primary) 70%, transparent);
+  filter: brightness(0.97);
+  transition-duration: 45ms;
 }
 
 .fc-glow-soft {
   transition: box-shadow 200ms ease, border-color 150ms ease,
-    background-color 150ms ease, transform 150ms ease;
+    background-color 150ms ease, transform 110ms cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 .fc-glow-soft:hover:not(:disabled) {
-  box-shadow: 0 2px 6px -2px oklch(0 0 0 / 0.15);
-  border-color: oklch(0.78 0.16 205 / 0.55);
-  background-color: oklch(0.78 0.16 205 / 0.05);
+  box-shadow: 0 2px 10px -4px color-mix(in oklch, var(--primary) 55%, transparent);
+  border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+  background-color: color-mix(in oklch, var(--primary) 7%, transparent);
+}
+.fc-glow-soft:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 45ms;
 }
 
-/* Inline teal content links (text-primary + underline) brighten on hover so
+/* Inline content links (text-primary + underline) brighten on hover so
    it's obvious they're the click target. Scoped to anchors that use the
    primary color; nav and card links have their own affordances. Color-only
    fade on small text is the allowed case for animating a paint property. */
@@ -304,7 +416,7 @@ a.text-primary {
   transition: color 120ms ease;
 }
 a.text-primary:hover {
-  color: oklch(from var(--primary) calc(l + 0.12) c h);
+  color: oklch(from var(--primary) calc(l + 0.08) c h);
   text-decoration-thickness: 2px;
 }
 
@@ -312,12 +424,12 @@ a.text-primary:hover {
   transition: background-color 120ms ease, color 120ms ease;
 }
 .fc-ghost-hover:hover {
-  background-color: oklch(0.62 0.13 210 / 0.12);
+  background-color: color-mix(in oklch, var(--primary) 12%, transparent);
   color: var(--foreground);
 }
 .dark .fc-ghost-hover:hover {
-  background-color: oklch(0.78 0.16 205 / 0.18);
-  color: oklch(0.95 0.02 205);
+  background-color: color-mix(in oklch, var(--primary) 16%, transparent);
+  color: oklch(0.98 0.01 260);
 }
 .workshop .fc-glow-soft:hover:not(:disabled),
 .workshop .fc-card-lift:hover {
@@ -333,9 +445,140 @@ a.text-primary:hover {
 }
 .fc-card-lift:hover {
   transform: translateY(-2px);
-  border-color: oklch(0.78 0.16 205 / 0.6);
-  box-shadow: 0 8px 24px -10px oklch(0.78 0.16 205 / 0.3),
+  border-color: color-mix(in oklch, var(--primary) 60%, transparent);
+  box-shadow: 0 8px 24px -10px color-mix(in oklch, var(--primary) 35%, transparent),
     0 4px 12px -4px oklch(0 0 0 / 0.2);
+}
+
+/* ---- Filament-coloured link cards (homepage, guides index, callouts) ---- */
+.fc-tile {
+  position: relative;
+  display: flex;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  transition:
+    transform 140ms cubic-bezier(0.3, 0.7, 0.4, 1),
+    border-color 160ms ease,
+    box-shadow 200ms ease,
+    background-color 160ms ease;
+}
+.dark .fc-tile {
+  background-image: linear-gradient(180deg, oklch(1 0 0 / 0.03), transparent 4rem);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
+}
+.fc-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklch, var(--primary) 60%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--primary) 22%, transparent),
+    0 14px 30px -18px color-mix(in oklch, var(--primary) 80%, transparent);
+}
+.fc-tile:active {
+  transform: translateY(1px) scale(0.992);
+  transition-duration: 45ms;
+}
+.fc-tile .fc-tile-arrow {
+  transition: transform 160ms ease, color 160ms ease;
+}
+.fc-tile:hover .fc-tile-arrow {
+  transform: translateX(3px);
+  color: var(--primary);
+}
+.fc-tile .fc-spool {
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fc-tile:hover .fc-spool {
+  transform: rotate(60deg);
+}
+
+/* Small colour chip used for guide sections and tool kinds. */
+.fc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--primary) 40%, transparent);
+  background-color: color-mix(in oklch, var(--primary) 10%, transparent);
+  padding: 0.15rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.fc-chip::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+}
+.dark .fc-chip::before {
+  box-shadow: 0 0 8px var(--primary);
+}
+
+/* Hairline in the page colour under the sticky header. */
+.fc-header-line {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--fc-accent) 70%, transparent) 30%,
+    color-mix(in oklch, var(--fc-accent) 70%, transparent) 70%,
+    transparent
+  );
+  opacity: 0.55;
+}
+
+/* ---- Calculator pages: presets, toggles and results ---- */
+/* Preset chips and segmented choices are plain buttons with aria-pressed.
+   Give every one of them the same press feedback without touching each
+   calculator's markup. */
+[data-page-accent] button[aria-pressed] {
+  transition:
+    transform 110ms cubic-bezier(0.3, 0.7, 0.4, 1),
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 160ms ease;
+}
+[data-page-accent] button[aria-pressed]:hover {
+  border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+}
+[data-page-accent] button[aria-pressed]:active {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 45ms;
+}
+/* The headline number lights up in the tool's colour and settles in softly
+   each time the value changes. */
+.dark .fc-result-value {
+  text-shadow: 0 0 26px color-mix(in oklch, currentColor 40%, transparent);
+}
+.fc-result-value {
+  animation: fc-result-settle 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fc-result-settle {
+  from {
+    opacity: 0.55;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Guide body: section headings carry a short tick in the section colour. */
+[data-page-accent] article h2 {
+  scroll-margin-top: 6rem;
+}
+[data-page-accent] article > div:not(.fc-guide-body) > h2::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  margin-bottom: 0.6rem;
+  border-radius: 999px;
+  background-color: var(--primary);
 }
 
 .printer-process__layer {
@@ -362,14 +605,116 @@ a.text-primary:hover {
   .fc-glow-soft,
   .fc-ghost-hover,
   .fc-card-lift,
+  .fc-tile,
+  .fc-tile .fc-spool,
+  .fc-tile .fc-tile-arrow,
+  [data-page-accent] button[aria-pressed],
   .printer-process__layer {
     transition: none;
     animation: none !important;
     opacity: 1;
   }
+  .fc-result-value {
+    animation: none;
+  }
   .fc-glow-strong:hover:not(:disabled),
   .fc-glow-strong:active:not(:disabled),
-  .fc-card-lift:hover {
+  .fc-glow-soft:active:not(:disabled),
+  .fc-card-lift:hover,
+  .fc-tile:hover,
+  .fc-tile:active,
+  .fc-tile:hover .fc-spool,
+  .fc-tile:hover .fc-tile-arrow,
+  [data-page-accent] button[aria-pressed]:active {
     transform: none;
+  }
+}
+
+/* ---- Body of the problem-led guides (GuideShell) ---- */
+.fc-guide-body > h2 {
+  scroll-margin-top: 5.5rem;
+  padding-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+.fc-guide-body > h2::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  margin-bottom: 0.6rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+}
+.fc-guide-body > h3 {
+  padding-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.fc-guide-body > ol,
+.fc-guide-body > ul {
+  padding-left: 1.25rem;
+}
+.fc-guide-body > ol {
+  list-style: decimal;
+}
+.fc-guide-body > ul {
+  list-style: disc;
+}
+.fc-guide-body > ol > li,
+.fc-guide-body > ul > li {
+  margin-top: 0.6rem;
+}
+.fc-guide-body li::marker {
+  color: var(--primary);
+  font-weight: 600;
+}
+.fc-guide-body p a,
+.fc-guide-body li a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklch, var(--primary) 70%, transparent);
+}
+.fc-guide-body p a:hover,
+.fc-guide-body li a:hover {
+  color: var(--primary);
+}
+.fc-guide-body table {
+  width: 100%;
+  font-size: 0.78rem;
+  line-height: 1.4rem;
+}
+.fc-guide-body th,
+.fc-guide-body td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.fc-guide-body thead {
+  background-color: color-mix(in oklch, var(--primary) 9%, var(--muted));
+}
+.fc-guide-body tbody tr {
+  border-top: 1px solid var(--border);
+}
+.fc-guide-body td.num,
+.fc-guide-body th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide guide tables scroll sideways on small screens; say so. */
+@media (max-width: 767px) {
+  .fc-wide-table::before {
+    content: "Swipe sideways to see every column";
+    position: sticky;
+    left: 0;
+    display: block;
+    width: max-content;
+    padding: 0.45rem 0.75rem 0.1rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
   }
 }

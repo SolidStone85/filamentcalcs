@@ -127,7 +127,7 @@ export function ResultDisplay({
           tone ? TONE_TEXT[tone] : prominent && "text-primary",
         )}
       >
-        <span className="break-all">{value}</span>
+        <span key={prominent ? value : undefined} className={cn("break-all", prominent && "fc-result-value")}>{value}</span>
         {unit && (
           <span className="font-sans text-sm font-normal text-muted-foreground md:text-base">
             {unit}

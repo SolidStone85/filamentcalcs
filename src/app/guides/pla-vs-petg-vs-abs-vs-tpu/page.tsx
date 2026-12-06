@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { GuideEyebrow } from "@/components/shared/GuideEyebrow";
 import { GuideImageCredit } from "@/components/shared/GuideImageCredit";
 import Link from "next/link";
 
@@ -100,9 +101,7 @@ export default function GuidePage() {
       />
 
       <header className="space-y-3">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">
-          Guide · {guide.readMinutes} min read
-        </p>
+        <GuideEyebrow guide={guide} />
         <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl">
           <Highlight3D>{guide.title}</Highlight3D>
         </h1>
