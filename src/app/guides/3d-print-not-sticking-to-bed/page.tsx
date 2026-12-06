@@ -18,12 +18,14 @@ export const metadata = beginnerGuideMetadata(SLUG);
 
 const PRUSA_FIRST_LAYER = "https://help.prusa3d.com/article/first-layer-issues_1804";
 const PRUSA_SURFACE = "https://help.prusa3d.com/article/print-surface-preparation_686951";
+const PRUSA_SMOOTH_SHEET = "https://help.prusa3d.com/article/smooth-steel-sheet_196550";
 const BAMBU_PLATES = "https://wiki.bambulab.com/en/filament-acc/acc/plates";
 const BAMBU_PETG_THREAD = "https://forum.bambulab.com/t/constant-petg-failures-on-a-new-x1c/156706";
 
 const SOURCES: Source[] = [
   { label: "Prusa Knowledge Base: First layer issues", url: PRUSA_FIRST_LAYER, checked: CHECKED },
   { label: "Prusa Knowledge Base: Print surface preparation", url: PRUSA_SURFACE, checked: CHECKED },
+  { label: "Prusa Knowledge Base: Smooth steel sheet", url: PRUSA_SMOOTH_SHEET, checked: "2026-12-06" },
   { label: "Bambu Lab Wiki: Build plates", url: BAMBU_PLATES, checked: CHECKED },
   { label: "Bambu Lab Community Forum: Constant PETG failures on a new X1C", url: BAMBU_PETG_THREAD, checked: CHECKED },
 ];
@@ -186,7 +188,13 @@ export default function GuidePage() {
         If one patch of the plate never holds after cleaning, inspect it.
         Coatings wear, and a dented or bent sheet will not sit flat. Prusa
         notes that light marks do not affect adhesion, so a scuff is not a
-        reason to replace a sheet. A bubble, a peeled area or a bend is.
+        reason to replace a sheet. Small bubbles under a smooth PEI sheet are
+        not a reason either:{" "}
+        <a href={PRUSA_SMOOTH_SHEET} rel="noopener noreferrer" target="_blank">Prusa says</a>{" "}
+        they usually do not affect print quality and disappear after a few
+        days or weeks, sooner if you flip the sheet and stop printing in the
+        same spot. A peeled coating, a bend, or a defect that keeps spoiling
+        the first layer is a reason to replace it.
       </p>
 
       <h2 id="sticks-too-well">When the print sticks too well</h2>

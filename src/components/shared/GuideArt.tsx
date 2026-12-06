@@ -146,8 +146,8 @@ function Swatch({ x, y, dark }: { x: number; y: number; dark: boolean }) {
       width={30}
       height={30}
       rx={7}
-      fill={dark ? INK : "var(--card)"}
-      fillOpacity={dark ? 0.85 : 1}
+      // Real filament colours: fixed, so "dark" stays dark in every theme.
+      fill={dark ? "#26282c" : "#f1f1ee"}
       stroke={INK}
       strokeOpacity={0.45}
       strokeWidth={1.5}
@@ -263,13 +263,13 @@ function FilamentTiers() {
     <>
       <SpoolFace cx={96} cy={84} fillOpacity={0.14} />
       <SpoolFace cx={384} cy={84} fillOpacity={0.34} />
-      <text x={96} y={152} textAnchor="middle" {...LABEL}>$14 spool</text>
-      <text x={96} y={168} textAnchor="middle" {...NOTE}>70 cents for a 50 g print</text>
+      <text x={96} y={152} textAnchor="middle" {...LABEL}>$15 spool</text>
+      <text x={96} y={168} textAnchor="middle" {...NOTE}>75 cents for a 50 g print</text>
       <text x={384} y={152} textAnchor="middle" {...LABEL}>$30 spool</text>
       <text x={384} y={168} textAnchor="middle" {...NOTE}>$1.50 for a 50 g print</text>
       <path d="M160 84 H320" stroke={INK} strokeOpacity={0.35} strokeWidth={1.5} strokeDasharray="4 5" />
       <rect x={176} y={66} width={128} height={36} rx={18} fill="var(--card)" stroke={ACCENT} strokeWidth={1.5} />
-      <text x={240} y={89} textAnchor="middle" {...LABEL}>80 cents apart</text>
+      <text x={240} y={89} textAnchor="middle" {...LABEL}>75 cents apart</text>
     </>
   );
 }
@@ -357,7 +357,7 @@ const ART: Record<GuideArtKind, { label: string; box?: string; draw: () => React
   "spool-length": { label: "A filament spool with a line unwinding from it, labeled about 335 meters per kilogram of 1.75 mm PLA.", draw: SpoolLength },
   purge: { label: "Two color changes: dark to light needs a long flush, light to dark a short one.", draw: Purge },
   "printer-tiers": { box: "0 26 480 170", label: "Three printers growing in size: budget from 200 to 320 dollars, mid-range from 650 to 900 dollars, premium from 1,100 dollars.", draw: PrinterTiers },
-  "filament-tiers": { box: "0 26 480 156", label: "A 14 dollar spool and a 30 dollar spool. A 50 gram print costs 70 cents from one and 1 dollar 50 from the other, 80 cents apart.", draw: FilamentTiers },
+  "filament-tiers": { box: "0 26 480 156", label: "A 15 dollar spool and a 30 dollar spool. A 50 gram print costs 75 cents from one and 1 dollar 50 from the other, 75 cents apart.", draw: FilamentTiers },
   "release-stages": { box: "0 40 480 108", label: "Four stages of a printer launch: filing or leak, announced, pre-order, then shipping and reviewed, the safest time to buy.", draw: ReleaseStages },
   "gift-sizes": { box: "0 32 480 160", label: "Three gift tags: small gifts such as flush cutters, medium gifts such as calipers and a scale, larger gifts such as a filament dryer.", draw: GiftSizes },
   enclosure: { box: "0 26 480 166", label: "Two printers: an open-frame printer, fine for PLA and PETG, and an enclosed printer, needed for ABS and ASA.", draw: Enclosure },

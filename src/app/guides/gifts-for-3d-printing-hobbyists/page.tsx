@@ -311,8 +311,9 @@ export default function GuidePage() {
           cross over.
         </li>
         <li>
-          <strong>Exotic filament for a beginner.</strong>{" "}Carbon-fiber and
-          nylon blends need hardened nozzles and dry storage. Plain PLA is the
+          <strong>Exotic filament for a beginner.</strong>{" "}Carbon-fiber or
+          glass-filled filament needs a hardened nozzle, and nylon needs
+          careful drying. Plain PLA is the
           friendlier choice.
         </li>
       </ul>

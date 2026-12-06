@@ -21,6 +21,11 @@ const CREALITY_K3 = "https://3dprint.com/334925/creality-k3-opens-for-pre-order-
 const QIDI_Q3D = "https://3dprinting.com/news/qidi-launches-q3d-dual-nozzle-filament-3d-printer-with-a-70c-heated-chamber-at-formnext-2026/";
 const ALL3DP_INDX = "https://all3dp.com/6/prusas-core-one-gen-2-with-indx-is-available-assembled-now/";
 const ELEGOO_X_ULTRA = "https://makers101.com/elegoo-saturn-5-ultra-centauri-x-ultra/";
+const TH_P3C = "https://www.tomshardware.com/3d-printing/bambu-lab-p3c-review";
+const TH_K3 = "https://www.tomshardware.com/3d-printing/creality-k3-review";
+const TH_INDX = "https://www.tomshardware.com/3d-printing/prusa-core-one-plus-indx-review";
+const BAMBU_P3C = "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/";
+const FLASHFORGE_COMPARE = "https://www.flashforge.com/pages/compare-3d-printers";
 const TH_BEST = "https://www.tomshardware.com/best-picks/best-3d-printers";
 
 const SOURCES: Source[] = [
@@ -30,6 +35,11 @@ const SOURCES: Source[] = [
   { label: "3DPrinting.com: QIDI launches Q3D dual-nozzle printer at Formnext 2026 (November 17, 2026)", url: QIDI_Q3D, checked: CHECKED },
   { label: "All3DP: Prusa's Core One Gen 2 with INDX is available assembled now (August 25, 2026)", url: ALL3DP_INDX, checked: CHECKED },
   { label: "Makers101: Elegoo previews four-head Centauri X Ultra and Saturn 5 Ultra (November 19, 2026)", url: ELEGOO_X_ULTRA, checked: CHECKED },
+  { label: "Bambu Lab blog: P3C launch post with bundle prices (November 24, 2026)", url: BAMBU_P3C, checked: "2026-12-06" },
+  { label: "Tom's Hardware: Bambu Lab P3C review (November 24, 2026)", url: TH_P3C, checked: "2026-12-06" },
+  { label: "Tom's Hardware: Creality K3 review", url: TH_K3, checked: "2026-12-06" },
+  { label: "Tom's Hardware: Prusa CORE One+ INDX review (September 20, 2026)", url: TH_INDX, checked: "2026-12-06" },
+  { label: "Flashforge: printer comparison page with Creator 5 price", url: FLASHFORGE_COMPARE, checked: "2026-12-06" },
   { label: "Tom's Hardware: The Best 3D Printers for Home, Workshop or Business in 2026 (updated November 23, 2026)", url: TH_BEST, checked: CHECKED },
 ];
 
@@ -54,14 +64,14 @@ const ROWS: Row[] = [
   {
     name: "Bambu Lab P3C",
     source: FABBALOO_P3C,
-    status: "Announced November 24, 2026; orders open",
+    status: "Announced November 24, 2026; orders open; reviewed by Tom's Hardware",
     price: "From $1,149",
     when: "No ship date published",
   },
   {
     name: "Creality K3",
     source: CREALITY_K3,
-    status: "Pre-order",
+    status: "Pre-order; reviewed by Tom's Hardware",
     price: "$849 (US)",
     when: "Early January 2027 for new US orders, per the tracker",
   },
@@ -75,7 +85,7 @@ const ROWS: Row[] = [
   {
     name: "Prusa CORE One+ with INDX",
     source: ALL3DP_INDX,
-    status: "Orders open",
+    status: "Orders open; reviewed by Tom's Hardware",
     price: "From $1,999 assembled",
     when: "New orders ship after February 2027, per the tracker",
   },
@@ -91,7 +101,7 @@ const ROWS: Row[] = [
 const FAQ: GuideFaq[] = [
   {
     q: "Should I wait for a 2027 printer?",
-    a: "Wait if the thing you need is exactly what a new model adds, such as a tool changer under $1,000, and you can go without a printer until it has shipped and been reviewed. Otherwise buy a current, reviewed printer. There is always a newer model a few months out.",
+    a: "Wait if the thing you need is exactly what a new model adds, such as a heated chamber with two nozzles under $600, and you can go without a printer until it has shipped and been reviewed. Otherwise buy a current, reviewed printer. There is always a newer model a few months out.",
   },
   {
     q: "Is it safe to pre-order a 3D printer?",
@@ -107,7 +117,7 @@ const FAQ: GuideFaq[] = [
   },
   {
     q: "How current is this page?",
-    a: "Every entry was read on December 5, 2026 and links to its source. Launch plans change quickly. If a date here has passed, check the maker's store before relying on it.",
+    a: "Every entry was read on December 5 or 6, 2026 and links to its source. Launch plans change quickly. If a date here has passed, check the maker's store before relying on it.",
   },
 ];
 
@@ -115,11 +125,11 @@ export default function GuidePage() {
   return (
     <GuideShell
       guide={guide}
-      reviewedLabel="Published December 5, 2026 (UTC); all entries read December 5, 2026"
+      reviewedLabel="Published December 5, 2026 (UTC); corrected December 6, 2026; entries read December 5 and 6, 2026"
       shortAnswer={[
         "Five consumer filament printers are worth watching for early 2027. Four are announced or on pre-order: Bambu Lab P3C, Creality K3, QIDI Q3D and Elegoo's Centauri X Ultra. Prusa's INDX tool changer has been on sale since August 2026, with a wait on new orders.",
         "The common thread is more nozzles or toolheads per printer, which cuts the filament wasted on color changes. In this list that runs from $599 for the two-nozzle QIDI Q3D to about $2,000 for Prusa's tool changer.",
-        "Announced is not the same as shipping, and shipping is not the same as reviewed. Only the Prusa has a hands-on review in the sources used here.",
+        "Announced is not the same as shipping, and shipping is not the same as reviewed. Three of the five have a hands-on Tom's Hardware review: the P3C, the K3 and the Prusa. The QIDI and the Elegoo do not yet.",
         "If you need a printer now, buy a current reviewed one. Waiting only pays when a new model adds the exact thing you need.",
       ]}
       contents={CONTENTS}
@@ -140,8 +150,9 @@ export default function GuidePage() {
       <p>
         A new printer passes through four stages: a filing or leak, an
         announcement, a pre-order, and finally shipping units that
-        independent reviewers have tested. Risk falls at each step. Most of
-        the printers below are at stage two or three.
+        independent reviewers have tested. Risk falls at each step. The
+        printers below sit at different stages, and the table says which
+        have been reviewed.
       </p>
       <p>
         Dates and several prices here come from{" "}
@@ -185,22 +196,34 @@ export default function GuidePage() {
       <p>
         <strong>Bambu Lab P3C.</strong>{" "}A smaller sibling to the H3C tool
         changer.{" "}
-        <a href={FABBALOO_P3C} rel="noopener noreferrer" target="_blank">Fabbaloo reports</a>{" "}
-        three versions: $1,149 with five tools, $1,269 with seven, and $1,299
-        with six 1.75 mm tools and one 2.85 mm tool. The build volume is
-        256 × 256 × 260 mm and nozzles reach 300 °C. Compared with the H3C,
-        the chamber is not actively heated and there is no automatic filament
-        loading. The writer had not tested it and recommends ordering the
-        configuration you want up front, because adding tools later was
-        difficult on the H3C.
+        <a href={BAMBU_P3C} rel="noopener noreferrer" target="_blank">Bambu Lab&apos;s launch post</a>{" "}
+        lists $1,149 with five tools, $1,299 with seven, and $1,319 with a
+        2.85 mm tool for flexible filament. Those are the prices after
+        December 3, 2026; the two larger bundles were $30 and $20 cheaper
+        during the launch week. The build volume is 256 × 256 × 260 mm.
+        Compared with the H3C, the chamber is not actively heated.{" "}
+        <a href={TH_P3C} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware&apos;s hands-on review</a>{" "}
+        (November 24, 2026) concludes that &ldquo;if you want an upgradable
+        tool changer on a more manageable budget, the P3C is a great place to
+        start&rdquo;, and lists three drawbacks: it is really tall, loading
+        filament is tedious and changing tools is a pain.{" "}
+        <a href={FABBALOO_P3C} rel="noopener noreferrer" target="_blank">Fabbaloo</a>{" "}
+        recommends ordering the configuration you want up front, because
+        adding tools later was difficult on the H3C.
       </p>
       <p>
         <strong>Creality K3.</strong>{" "}Four nozzles that swap in about five
         seconds, in a 260 mm cube, at $849 in the US. Those details come from{" "}
         <a href={CREALITY_K3} rel="noopener noreferrer" target="_blank">an article sponsored by Creality</a>,
         and its speed and waste figures are from Creality&apos;s internal
-        testing, so treat them as claims until a reviewer measures them.
-        Creality expected European availability in December 2026.
+        testing.{" "}
+        <a href={TH_K3} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware has since tested one</a>{" "}
+        and called it &ldquo;a solid entry into the swelling tool changer
+        market&rdquo;. Its listed drawbacks are only four colors, noise, a top
+        cover and flexible-filament kit that were not available at launch, and
+        spool holders that are &ldquo;too large for many 3rd party
+        spools&rdquo;. Check that the filament brand you use fits before
+        ordering. Creality expected European availability in December 2026.
       </p>
       <p>
         <strong>QIDI Q3D.</strong>{" "}A dual-nozzle printer with a chamber
@@ -211,8 +234,10 @@ export default function GuidePage() {
       </p>
       <p>
         <strong>Prusa CORE One+ with INDX.</strong>{" "}Already orderable and
-        already reviewed: Tom&apos;s Hardware found it the fastest, least
-        wasteful tool changer it had tested. It is on this list because of
+        already reviewed: the{" "}
+        <a href={TH_INDX} rel="noopener noreferrer" target="_blank">Tom&apos;s Hardware reviewer</a>{" "}
+        wrote that it &ldquo;was faster and less wasteful than any other
+        toolchanger in the workshop&rdquo;. It is on this list because of
         the wait. All3DP reported assembled units from $1,999 with four tools
         and $2,249 with eight.
       </p>
@@ -244,9 +269,12 @@ export default function GuidePage() {
         that.
       </p>
       <p>
-        Tool changers you can buy and read reviews of today already start at
-        $699: the Flashforge Creator 5 and, on sale when checked, the
-        Snapmaker U1. They are in the{" "}
+        Tool changers you can buy and read reviews of today already cost less
+        than most of this list. The Flashforge Creator 5 was $699 when
+        reviewed and{" "}
+        <a href={FLASHFORGE_COMPARE} rel="noopener noreferrer" target="_blank">Flashforge&apos;s own site</a>{" "}
+        advertised it from $499 in a sale ending December 25, 2026. The
+        Snapmaker U1 was $699 on sale when checked. They are in the{" "}
         <Link href="/guides/which-3d-printer-to-buy">printer buying guide</Link>.
       </p>
       <ToolCallout slug="ams-purge-waste-calculator">

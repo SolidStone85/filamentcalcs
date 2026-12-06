@@ -113,10 +113,10 @@ export default function GuidePage() {
           },
           {
             quote: "A cost calculation gives you the floor; the market determines the selling price.",
-            who: "A reply in the same thread",
+            who: "user_1050028252, replying in the same thread",
             where: "Bambu Lab Community Forum",
             when: "August 2026",
-            url: PRICING_THREAD,
+            url: `${PRICING_THREAD}/9`,
           },
         ]}
       />

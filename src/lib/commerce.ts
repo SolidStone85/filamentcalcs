@@ -230,7 +230,7 @@ const AFFILIATE_PRODUCTS: Record<string, AffiliateProduct> = {
     id: "printer-enclosure-tent",
     title: "3D printer enclosure tent",
     eyebrow: "Add-on enclosure",
-    reason: "A fabric or panel box that goes over an open-frame printer. Compare the inside dimensions with your printer at full bed travel, and check where the spool and cables go.",
+    reason: "A fabric or panel box that goes over an open-frame printer. First check that your printer's maker supports enclosing that model, since some need the power supply kept outside. Then compare the inside dimensions with your printer at full bed travel.",
     url: "https://www.amazon.com/s?k=3D+printer+enclosure+tent",
   },
 };
