@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { USD_EXAMPLE_QUERY } from "@/app/tools/print-pricing-calculator/state";
+
 import { AffiliatePicks } from "@/components/shared/AffiliatePicks";
 import { ForumVoices } from "@/components/shared/ForumVoices";
 import { GuideArt } from "@/components/shared/GuideArt";
@@ -40,7 +42,6 @@ const JOB = {
 };
 const RESULT = calculatePrintPricing(JOB);
 const usd = (value: number) => `$${value.toFixed(2)}`;
-const QUERY = "m=2.5&e=0.2&h=6&pp=350&pl=5000&f=8&lh=0.5&lr=15&mk=3&c=USD";
 
 // Etsy example: fees it publishes as fixed, on the item plus $5 shipping.
 const SHIPPING = 5;
@@ -185,7 +186,7 @@ export default function GuidePage() {
         {usd(RESULT.suggestedPrice)}: {usd(RESULT.profit)} above the floor, a
         margin of about {Math.round(RESULT.marginPercent)}%.
       </p>
-      <ToolCallout slug="print-pricing-calculator" query={QUERY}>
+      <ToolCallout slug="print-pricing-calculator" query={USD_EXAMPLE_QUERY}>
         Open this example with the numbers filled in, then replace them with
         your own job.
       </ToolCallout>
