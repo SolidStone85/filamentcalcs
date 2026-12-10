@@ -35,7 +35,7 @@ export function QuickCost({ className }: Props) {
     ? calculateFilamentCost({ gramsUsed: gramsNum, pricePerKg: priceNum, wasteFactor: 0 }).cost
     : null;
   const href = ready
-    ? `/tools/filament-cost-calculator?${new URLSearchParams({ g: String(gramsNum), p: String(priceNum), w: "0", pm: "kg" })}`
+    ? `/tools/filament-cost-calculator?${new URLSearchParams({ g: String(gramsNum), p: String(priceNum), w: "0", c: "USD", pm: "kg" })}`
     : "/tools/filament-cost-calculator";
 
   return (
@@ -56,12 +56,12 @@ export function QuickCost({ className }: Props) {
           <Input id="quick-grams" type="number" inputMode="decimal" min={0} placeholder="e.g. 100" value={grams} onChange={(event) => setGrams(event.target.value)} className="font-mono text-base tabular-nums placeholder:font-sans placeholder:text-muted-foreground/60" />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="quick-price">Price per kg ($)</Label>
+          <Label htmlFor="quick-price">Price per kg (USD)</Label>
           <Input id="quick-price" type="number" inputMode="decimal" min={0} step={0.01} value={price} onChange={(event) => setPrice(event.target.value)} className="font-mono text-base tabular-nums" />
         </div>
       </div>
       <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3" aria-live="polite">
-        <p className="text-[0.7rem] font-medium uppercase tracking-wide text-muted-foreground">Material cost</p>
+        <p className="text-[0.7rem] font-medium uppercase tracking-wide text-muted-foreground">Material cost (USD)</p>
         <p key={cost ?? "empty"} className="fc-result-value mt-1 font-mono text-3xl font-medium tabular-nums leading-none text-primary">
           {cost === null ? "-" : formatCurrency(cost, "USD")}
         </p>
