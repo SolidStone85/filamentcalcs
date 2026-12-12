@@ -197,7 +197,7 @@ export default function GuidePage() {
         spool and {usd(perPrint(DEAREST))} from a {usd(DEAREST)} spool. Across
         a whole kilogram the difference is {usd(DEAREST - CHEAPEST)}.
       </p>
-      <ToolCallout slug="filament-cost-calculator" query="g=50&p=14&w=0&pm=kg">
+      <ToolCallout slug="filament-cost-calculator" query={`g=${PRINT_GRAMS}&p=${CHEAPEST}&w=0&pm=kg&c=USD`}>
         Enter your own sliced weight and each spool price to see the gap for
         the prints you actually make.
       </ToolCallout>

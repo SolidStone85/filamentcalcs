@@ -92,7 +92,7 @@ def main():
             "Guide still supplies a universal hot nozzle tightening instruction."))
 
         if not args.baseline:
-            for slug in ["3d-print-time-expectations", "why-3d-prints-fail"]:
+            for slug, revised in [("3d-print-time-expectations", "2026-11-17"), ("why-3d-prints-fail", "2026-11-06")]:
                 page.goto(args.base_url + "/guides/" + slug, wait_until="networkidle")
                 graph = page.locator('article script[type="application/ld+json"]').evaluate(
                     "element => JSON.parse(element.textContent)['@graph']")
@@ -103,8 +103,8 @@ def main():
                     all(item["name"] in visible and item["acceptedAnswer"]["text"] in visible
                         for item in faq["mainEntity"]), "Visible FAQs differ from structured data."))
                 check(slug + ": revision and canonical metadata agree", lambda: require(
-                    article["dateModified"] == "2026-11-06"
-                    and page.locator('meta[property="article:modified_time"]').get_attribute("content").startswith("2026-11-06")
+                    article["dateModified"] == revised
+                    and page.locator('meta[property="article:modified_time"]').get_attribute("content").startswith(revised)
                     and page.locator('link[rel="canonical"]').get_attribute("href") == "https://filamentcalcs.com/guides/" + slug,
                     "Revision or canonical metadata differs."))
 
@@ -181,7 +181,8 @@ def main():
                         page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
                         "Page overflows the viewport horizontally."))
                     if width == 390 and slug == "3d-print-time-expectations":
-                        page.locator("table").screenshot(path=str(output / "illustrative-time-table-phone.png"))
+                        page.get_by_role("table", name="Examples using assumed average throughput").screenshot(
+                            path=str(output / "illustrative-time-table-phone.png"))
                         page.locator("figure").screenshot(path=str(output / "time-image-credit-phone.png"))
                 for path in ["/tools/failure-rate-calculator?s=9&f=1&g=5&p=20", "/tools/print-time-estimator?g=150&p=custom&t=20", "/glossary"]:
                     page.goto(args.base_url + path, wait_until="networkidle")

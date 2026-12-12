@@ -108,7 +108,8 @@ function encodeState(state: State): string {
   p.set("dia", String(state.diameter));
   p.set("mat", state.materialId);
   if (state.materialId === "custom") p.set("rho", String(state.density));
-  if (state.pricePerKg !== "") p.set("p", String(state.pricePerKg));
+  // Keep a blank price blank even if the recipient has a saved price.
+  p.set("p", String(state.pricePerKg));
   p.set("cur", state.currency);
   return p.toString();
 }
@@ -167,8 +168,8 @@ export function Calculator() {
       ? `${result.meters.toFixed(1)} m`
       : `${result.grams.toFixed(1)} g`;
 
-  const costLink = new URLSearchParams({ g: String(Math.round(result.grams * 10) / 10) });
-  if (hasPrice) costLink.set("p", String(pricePerKg));
+  const costLink = new URLSearchParams({ g: String(result.grams) });
+  if (state.pricePerKg !== "" && pricePerKg >= 0) costLink.set("p", String(pricePerKg));
   costLink.set("c", state.currency);
 
   return (

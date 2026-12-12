@@ -340,7 +340,16 @@ export function Calculator({ initialSpoolPresetId }: CalculatorProps = {}) {
         {hasInput && (
           <>
             {!result.belowEmpty && !result.overFull && <Link href={`/tools/enough-filament-calculator?${new URLSearchParams({ r: String(result.remainingGrams) })}`} className="flex min-h-11 items-center justify-center fc-glow-strong rounded-lg bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground">Check whether this will finish my print</Link>}
-            {!result.belowEmpty && <Link href={`/tools/filament-length-converter?${new URLSearchParams({ d: "g", a: String(result.remainingGrams) })}`} className="block text-center text-sm text-primary underline underline-offset-4">How many meters is that?</Link>}
+            {!result.belowEmpty && (
+              <Link
+                href={`/tools/filament-length-converter?${new URLSearchParams({
+                  d: "g", a: String(result.remainingGrams), p: String(state.pricePerKg), cur: state.currency,
+                })}`}
+                className="block text-center text-sm text-primary underline underline-offset-4"
+              >
+                How many meters is that?
+              </Link>
+            )}
             <Card className="glass-card gap-2 p-5">
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
                 Status

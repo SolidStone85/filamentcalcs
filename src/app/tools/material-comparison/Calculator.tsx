@@ -100,6 +100,7 @@ export function Calculator() {
                   variant={isSelected ? "default" : "outline"}
                   size="sm"
                   onClick={() => toggle(m.id)}
+                  aria-pressed={isSelected}
                   disabled={disabled}
                   className={cn(disabled && "opacity-40")}
                 >

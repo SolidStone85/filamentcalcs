@@ -243,6 +243,12 @@
     @apply font-sans;
     scroll-padding-top: 7rem;
   }
+  /* Leave room for the sticky result when tabbing back through phone inputs. */
+  @media (width < 64rem) {
+    html:has(a[href="#calculator-results"]) {
+      scroll-padding-top: 12rem;
+    }
+  }
   a:focus-visible, button:focus-visible, summary:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
