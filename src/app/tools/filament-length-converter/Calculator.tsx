@@ -168,9 +168,11 @@ export function Calculator() {
       ? `${result.meters.toFixed(1)} m`
       : `${result.grams.toFixed(1)} g`;
 
-  const costLink = new URLSearchParams({ g: String(result.grams) });
-  if (state.pricePerKg !== "" && pricePerKg >= 0) costLink.set("p", String(pricePerKg));
-  costLink.set("c", state.currency);
+  // Omitting p would load the cost calculator's sample. An explicit zero is valid.
+  const costLink = new URLSearchParams({
+    g: String(result.grams), p: pricePerKg >= 0 ? String(state.pricePerKg) : "",
+    c: state.currency, pm: "kg", m: "custom",
+  });
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
@@ -291,7 +293,6 @@ export function Calculator() {
             onValueChange={(v) => setState((s) => ({ ...s, pricePerKg: v }))}
             min={0}
             step={0.5}
-            placeholder="24"
             hint="Adds cost per meter and the cost of this amount."
           />
 

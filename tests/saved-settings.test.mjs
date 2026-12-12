@@ -235,3 +235,15 @@ test("turning Remember on after entering a default-valued CAD amount keeps it", 
   assert.equal(saved.money.CAD?.printerPrice, "350");
   assert.equal(saved.money.USD.printerPrice, "1000");
 });
+
+test("Remember skips marked price examples but keeps a real 22/kg and explicit zero", () => {
+  const guide = updateSaved(null, "p=14.99&c=USD&ex=p", FILAMENT_COST);
+  assert.deepEqual(guide.money, {});
+  const example = updateSaved(null, "p=22&cur=USD&ex=p", LENGTH);
+  assert.deepEqual(example.money, {});
+  const saved = updateSaved(example, "p=22&cur=CAD", LENGTH, "p=22&cur=USD", new Set(["p"]));
+  assert.equal(saved.money.CAD.pricePerKg, "22");
+  assert.equal(applySaved("cur=CAD&p=", saved, LENGTH).get("p"), "");
+  assert.equal(applySaved("cur=CAD&p=0", saved, LENGTH).get("p"), "0");
+  assert.equal(applySaved("cur=CAD", saved, LENGTH).get("p"), "22");
+});

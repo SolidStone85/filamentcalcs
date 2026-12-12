@@ -20,7 +20,8 @@ type Props = {
 export function ToolCallout({ slug, children, query, className }: Props) {
   const tool = TOOLS.find((item) => item.slug === slug);
   if (!tool) throw new Error(`Unknown tool in ToolCallout: ${slug}`);
-  const href = `/tools/${slug}${query ? `?${query}` : ""}`;
+  const example = slug === "filament-cost-calculator" && query ? "&ex=p" : "";
+  const href = `/tools/${slug}${query ? `?${query}${example}` : ""}`;
 
   return (
     <aside data-accent={toolAccent(slug)} className={cn("not-prose", className)}>

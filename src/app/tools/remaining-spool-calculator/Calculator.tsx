@@ -38,6 +38,7 @@ type State = {
   emptySpoolWeight: number | "";
   originalWeight: number | "";
   pricePerKg: number | "";
+  examplePrice: boolean;
   currency: CurrencyCode;
   spoolPresetId: string;
 };
@@ -47,6 +48,7 @@ const DEFAULT_STATE: State = {
   emptySpoolWeight: 220,
   originalWeight: 1000,
   pricePerKg: 22,
+  examplePrice: true,
   currency: "USD",
   spoolPresetId: "standard-plastic",
 };
@@ -60,6 +62,10 @@ function parseStateFromParams(params: URLSearchParams): State {
 
   const cur = params.get("cur") as CurrencyCode | null;
   const spId = params.get("sp");
+  const currency = cur && CURRENCIES.some((x) => x.code === cur) ? cur : DEFAULT_STATE.currency;
+  const price = params.get("p");
+  // A saved or explicitly entered 22 is real. Only our own example carries ex=p.
+  const sample = price === null || (params.get("ex") === "p" && price === String(DEFAULT_STATE.pricePerKg));
 
   return {
     currentWeight: toNumOrEmpty(params.get("c")),
@@ -71,14 +77,9 @@ function parseStateFromParams(params: URLSearchParams): State {
       params.get("o") === null
         ? DEFAULT_STATE.originalWeight
         : toNumOrEmpty(params.get("o")),
-    pricePerKg:
-      params.get("p") === null
-        ? DEFAULT_STATE.pricePerKg
-        : toNumOrEmpty(params.get("p")),
-    currency:
-      cur && CURRENCIES.some((x) => x.code === cur)
-        ? cur
-        : DEFAULT_STATE.currency,
+    pricePerKg: sample ? (currency === "USD" ? DEFAULT_STATE.pricePerKg : "") : toNumOrEmpty(price),
+    examplePrice: sample && currency === "USD",
+    currency,
     spoolPresetId:
       spId && SPOOL_PRESETS.some((p) => p.id === spId)
         ? spId
@@ -92,6 +93,7 @@ function encodeState(state: State): string {
   p.set("e", String(state.emptySpoolWeight));
   p.set("o", String(state.originalWeight));
   p.set("p", String(state.pricePerKg));
+  if (state.examplePrice) p.set("ex", "p");
   p.set("cur", state.currency);
   p.set("sp", state.spoolPresetId);
   return p.toString();
@@ -284,11 +286,10 @@ export function Calculator({ initialSpoolPresetId }: CalculatorProps = {}) {
             id="price"
             label="Spool price per kg (optional)"
             value={state.pricePerKg} notice={savedAmountNotice(settings.withheld, "p")}
-            onValueChange={(v) => setState((s) => ({ ...s, pricePerKg: v }))}
+            onValueChange={(v) => setState((s) => ({ ...s, pricePerKg: v, examplePrice: false }))}
             min={0}
             step={0.5}
-            placeholder="22"
-            hint="Used to estimate the dollar value of filament left on the spool."
+            hint={state.examplePrice ? "Example price in USD. Enter your own price per kg." : "Used to estimate the dollar value of filament left on the spool."}
           />
 
           <div className="space-y-2">
@@ -297,8 +298,11 @@ export function Calculator({ initialSpoolPresetId }: CalculatorProps = {}) {
               value={state.currency}
               items={CURRENCY_ITEMS}
               onValueChange={(v) => {
-                if (v !== null)
-                  setState((s) => ({ ...s, currency: v as CurrencyCode }));
+                if (v !== null && v !== state.currency)
+                  setState((s) => ({
+                    ...s, currency: v as CurrencyCode,
+                    pricePerKg: s.examplePrice ? "" : s.pricePerKg, examplePrice: false,
+                  }));
               }}
             >
               <SelectTrigger id="currency" className="w-full">
@@ -343,7 +347,7 @@ export function Calculator({ initialSpoolPresetId }: CalculatorProps = {}) {
             {!result.belowEmpty && (
               <Link
                 href={`/tools/filament-length-converter?${new URLSearchParams({
-                  d: "g", a: String(result.remainingGrams), p: String(state.pricePerKg), cur: state.currency,
+                  d: "g", a: String(result.remainingGrams), p: state.examplePrice ? "" : String(state.pricePerKg), cur: state.currency,
                 })}`}
                 className="block text-center text-sm text-primary underline underline-offset-4"
               >

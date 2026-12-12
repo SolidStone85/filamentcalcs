@@ -37,6 +37,7 @@ import {
 type State = {
   grams: number | "";
   pricePerKg: number | "";
+  guidePrice: boolean;
   wasteFactor: number; // 0..0.25
   currency: CurrencyCode;
   materialId: MaterialPreset["id"];
@@ -48,6 +49,7 @@ type State = {
 const DEFAULT_STATE: State = {
   grams: "",
   pricePerKg: 20,
+  guidePrice: false,
   wasteFactor: 0.05,
   currency: "USD",
   materialId: "pla",
@@ -69,16 +71,21 @@ function parseStateFromParams(params: URLSearchParams): State {
     return Number.isFinite(n) ? n : "";
   };
 
+  const currency = c && CURRENCIES.some((x) => x.code === c) ? c : DEFAULT_STATE.currency;
+  const pricePerKg = p === null ? DEFAULT_STATE.pricePerKg : toNumOrEmpty(p);
+  const guidePrice = params.get("ex") === "p" && params.get("pm") === "kg" && Number(p) > 0;
+  // Switching price modes must not resurrect the sample behind an empty field.
+  const defaultSpoolPrice = guidePrice || pricePerKg === "" ? "" : DEFAULT_STATE.spoolPrice;
   return {
     grams: toNumOrEmpty(g),
     priceMode: params.get("pm") === "kg" || (!params.has("pm") && params.has("p")) ? "kg" : "spool",
-    spoolPrice: params.has("sp") ? toNumOrEmpty(params.get("sp")) : DEFAULT_STATE.spoolPrice,
+    spoolPrice: params.has("sp") ? toNumOrEmpty(params.get("sp")) : defaultSpoolPrice,
     spoolWeight: params.has("sw") ? toNumOrEmpty(params.get("sw")) : DEFAULT_STATE.spoolWeight,
-    pricePerKg: p === null ? DEFAULT_STATE.pricePerKg : toNumOrEmpty(p),
+    pricePerKg: guidePrice && currency !== "USD" ? "" : pricePerKg,
+    guidePrice: guidePrice && currency === "USD",
     wasteFactor:
       w === null ? DEFAULT_STATE.wasteFactor : Number.isFinite(Number(w)) && w !== "" ? Number(w) : -1,
-    currency:
-      c && CURRENCIES.some((x) => x.code === c) ? c : DEFAULT_STATE.currency,
+    currency,
     materialId:
       m && MATERIAL_PRESETS.some((x) => x.id === m)
         ? m
@@ -92,6 +99,7 @@ function encodeState(state: State): string {
   const price = state.priceMode === "spool" && typeof state.spoolPrice === "number" && typeof state.spoolWeight === "number" && state.spoolWeight > 0
     ? state.spoolPrice * 1000 / state.spoolWeight : state.pricePerKg;
   p.set("p", String(price));
+  if (state.guidePrice) p.set("ex", "p");
   p.set("w", String(state.wasteFactor));
   p.set("c", state.currency);
   p.set("m", state.materialId);
@@ -122,7 +130,7 @@ export function Calculator() {
   // When material preset changes, apply its defaults unless "custom".
   function applyMaterial(id: MaterialPreset["id"]) {
     const preset = getMaterialPreset(id);
-    setState((s) => applyMaterialPreset(s, id, preset));
+    setState((s) => applyMaterialPreset({ ...s, guidePrice: s.guidePrice && id === "custom" }, id, preset));
   }
 
   const gramsNum = typeof state.grams === "number" ? state.grams : 0;
@@ -148,7 +156,9 @@ export function Calculator() {
 
   const priceIsExample = state.priceMode === "spool"
     ? state.spoolPrice === DEFAULT_STATE.spoolPrice && state.spoolWeight === DEFAULT_STATE.spoolWeight
-    : state.pricePerKg === DEFAULT_STATE.pricePerKg;
+    : state.materialId !== "custom" && state.pricePerKg === DEFAULT_STATE.pricePerKg;
+  const needsPrice = gramsNum > 0 && (state.priceMode === "kg" ? state.pricePerKg : state.spoolPrice) === "";
+  const pricePrompt = state.priceMode === "kg" ? "Enter price per kg" : "Enter spool price";
   const currencySymbol =
     CURRENCIES.find((c) => c.code === state.currency)?.symbol ?? "$";
   const wasteSummary = state.wasteFactor < 0 || state.wasteFactor > 0.25
@@ -160,8 +170,8 @@ export function Calculator() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
       <CalculatorSummary
-        label="Material cost"
-        value={hasInput ? formatCurrency(result.cost, state.currency) : "Enter print weight"}
+        label={state.guidePrice ? "Example cost (USD)" : "Material cost"}
+        value={hasInput ? formatCurrency(result.cost, state.currency) : needsPrice ? pricePrompt : "Enter print weight"}
         detail={<>
           {wasteSummary} {"\u00b7"} <a
             href="#extra-waste"
@@ -232,7 +242,7 @@ export function Calculator() {
           <fieldset className="space-y-3">
             <legend className="mb-2 text-sm font-medium">Filament price</legend>
             <div className="flex flex-wrap gap-4 text-sm">
-              <label className="flex items-center gap-2"><input type="radio" name="price-mode" checked={state.priceMode === "spool"} onChange={() => setState((s) => ({ ...s, priceMode: "spool" }))} className="accent-primary" />Spool price</label>
+              <label className="flex items-center gap-2"><input type="radio" name="price-mode" checked={state.priceMode === "spool"} onChange={() => setState((s) => ({ ...s, priceMode: "spool", guidePrice: false }))} className="accent-primary" />Spool price</label>
               <label className="flex items-center gap-2"><input type="radio" name="price-mode" checked={state.priceMode === "kg"} onChange={() => setState((s) => ({ ...s, priceMode: "kg", pricePerKg: validPrice ? priceNum : "" }))} className="accent-primary" />Price per kg</label>
             </div>
             {state.priceMode === "spool" ? <>
@@ -244,7 +254,7 @@ export function Calculator() {
                 {[250, 500, 750, 1000].map((weight) => <button key={weight} type="button" aria-pressed={state.spoolWeight === weight} onClick={() => setState((s) => ({ ...s, spoolWeight: weight }))} className="rounded-md border px-3 py-2 text-xs hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent">{weight.toLocaleString()} g</button>)}
               </div>
               {validPrice && <p className="text-xs text-muted-foreground">Equivalent to {formatCurrency(priceNum, state.currency, { maximumFractionDigits: 4 })}/kg. Calculations use the unrounded value.</p>}
-            </> : <InputWithUnit id="price" label={`Price per kg (${currencySymbol})`} value={state.pricePerKg} notice={savedAmountNotice(settings.withheld, "p")} onValueChange={(v) => setState((s) => ({ ...s, pricePerKg: v, materialId: "custom" }))} min={0} step={0.01} placeholder="20" />}
+            </> : <InputWithUnit id="price" label={`Price per kg (${currencySymbol})`} value={state.pricePerKg} notice={savedAmountNotice(settings.withheld, "p")} onValueChange={(v) => setState((s) => ({ ...s, pricePerKg: v, materialId: "custom", guidePrice: false }))} min={0} step={0.01} />}
             {state.currency !== "USD" && priceIsExample && <p className="text-xs text-muted-foreground">The example price is a US-dollar figure. Replace it with yours.</p>}
           </fieldset>
 
@@ -286,9 +296,13 @@ export function Calculator() {
             <Select
               value={state.currency}
               items={CURRENCY_ITEMS}
-              onValueChange={(v) =>
-                setState((s) => ({ ...s, currency: v as CurrencyCode }))
-              }
+              onValueChange={(v) => {
+                if (v !== null && v !== state.currency)
+                  setState((s) => ({
+                    ...s, currency: v as CurrencyCode,
+                    pricePerKg: s.guidePrice ? "" : s.pricePerKg, guidePrice: false,
+                  }));
+              }}
             >
               <SelectTrigger id="currency" className="w-full">
                 <SelectValue />
@@ -314,14 +328,14 @@ export function Calculator() {
       <div id="calculator-results" tabIndex={-1} className="scroll-mt-40 space-y-4 lg:sticky lg:top-24 lg:self-start">
         <ResultDisplay
           prominent
-          label="Total cost for this print"
+          label={state.guidePrice ? "Example cost for this print (USD)" : "Total cost for this print"}
           value={
             hasInput ? formatCurrency(result.cost, state.currency) : "-"
           }
           sublabel={
             hasInput
               ? `${gramsNum.toLocaleString()} g × ${formatCurrency(priceNum, state.currency)}/kg × ${(1 + state.wasteFactor).toFixed(2)} (${Math.round(state.wasteFactor * 100)}% waste)`
-              : "Enter filament weight and price to calculate."
+              : needsPrice ? `${pricePrompt} to calculate.` : "Enter filament weight and price to calculate."
           }
           copyValue={
             hasInput

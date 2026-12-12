@@ -225,6 +225,8 @@ export function updateSaved(
   for (const [queryKey, setting] of Object.entries(preferenceKeys)) {
     const value = params.get(queryKey);
     if (isMoneySetting(setting)) {
+      // Enabling Remember must not adopt a marked guide or spool example.
+      if (queryKey === "p" && params.get("ex") === "p") continue;
       if (typedKeys && !typedKeys.has(queryKey)) continue;
       const bucket = (next.money[currency] ??= {});
       if (value !== null && value !== "" && (explicitlyEnteredKeys?.has(queryKey) || value !== defaults.get(queryKey))) bucket[setting] = value;

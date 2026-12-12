@@ -208,6 +208,8 @@ def check_phone(browser, base, width, height):
             expect(results).to_contain_text(expected, use_inner_text=True)
             if target == PRICE:
                 assert params(page)["ex"] == "m.h.lh"
+            if target == COST:
+                expect(results).to_contain_text("Example cost for this print (USD)")
 
     def saved_currency():
         visit(SPOOL)
@@ -230,6 +232,13 @@ def check_phone(browser, base, width, height):
         assert page.evaluate("key => localStorage.getItem(key)", SAVED) == record
         visit(SPOOL)
         expect(page.locator("#price")).to_have_value("32")
+        page.fill("#price", "22")
+        visit("/spools/bambu-lab")
+        page.fill("#current-weight", "500")
+        follow(LENGTH)
+        follow(COST)
+        expect(page.locator("#price")).to_have_value("22")
+        expect(results).to_contain_text("CA$5.71")
         page.get_by_role("button", name="Clear saved settings").tap()
         assert page.evaluate("key => localStorage.getItem(key)", SAVED) is None
 
@@ -295,12 +304,58 @@ def check_phone(browser, base, width, height):
         follow(COST)
         assert (params(page)["g"], params(page)["p"]) == ("0.03", "0"), "lost small weight or explicit zero"
 
+    def expect_missing_price(grams):
+        assert params(page).get("p") == "", f"missing price became {params(page).get('p')}"
+        assert (params(page)["g"], params(page)["c"]) == (grams, "CAD")
+        expect(page.locator("#price")).to_have_value("")
+        expect(page.get_by_text("Enter price per kg", exact=True)).to_be_visible()
+        expect(results).to_contain_text("Enter price per kg")
+        expect(results.locator('a[href^="/tools/print-pricing-calculator?"]')).to_have_count(0)
+
+    def spool_example():
+        visit("/spools/bambu-lab")
+        page.fill("#current-weight", "500")
+        expect(page.locator("#price-hint")).to_contain_text("Example price in USD")
+        visit(shared_url()[len(base):])
+        page.locator("#currency").tap()
+        page.get_by_role("option", name="C$ CAD, Canadian Dollar").tap()
+        follow(LENGTH)
+        assert params(page)["p"] == "", "untouched USD sample became a CAD price"
+        follow(COST)
+        expect_missing_price("247")
+
+    def explicit_prices():
+        for price, total in [("0", "CA$0.00"), ("20", "CA$5.19"), ("22", "CA$5.71"), ("27", "CA$7.00")]:
+            visit("/spools/bambu-lab")
+            page.fill("#current-weight", "500")
+            page.fill("#price", "")
+            page.fill("#price", price)
+            page.locator("#currency").tap()
+            page.get_by_role("option", name="C$ CAD, Canadian Dollar").tap()
+            follow(LENGTH)
+            assert (params(page)["p"], params(page)["cur"]) == (price, "CAD")
+            follow(COST)
+            expect(page.locator("#price")).to_have_value(price)
+            expect(results).to_contain_text(total)
+            expect(page.get_by_text("The example price is a US-dollar figure.", exact=False)).to_have_count(0)
+            assert "ex" not in params(page)
+
     def guide_example():
         visit("/guides/cheap-vs-premium-filament")
         expect(page.locator("#math + p")).to_contain_text("$0.75")
         follow(COST)
         assert params(page)["p"] == "14.99", "guide example price differs from calculator"
         expect(results).to_contain_text("$0.75")
+        expect(results).to_contain_text("Example cost for this print (USD)")
+        original = shared_url()
+        page.fill("#price", "27")
+        expect(results).not_to_contain_text("Example")
+        expect(results).to_contain_text("$1.35")
+        visit(original[len(base):])
+        expect(results).to_contain_text("Example cost for this print (USD)")
+        page.locator("#currency").tap()
+        page.get_by_role("option", name="C$ CAD, Canadian Dollar").tap()
+        expect_missing_price("50")
 
     def blank_price():
         visit(LENGTH + "?d=g&a=200&cur=CAD")
@@ -311,11 +366,22 @@ def check_phone(browser, base, width, height):
         expect(page.locator("#price")).to_have_value("55")
         visit(original[len(base):])
         assert page.input_value("#price") == "", "shared blank acquired recipient's saved price"
+        follow(COST)
+        expect_missing_price("200")
+        visit(shared_url()[len(base):])
+        expect_missing_price("200")
+        page.get_by_role("radio", name="Spool price").check()
+        expect(page.locator("#spool-price")).to_have_value("")
+        expect(results).to_contain_text("Enter spool price")
+        page.get_by_role("radio", name="Price per kg").check()
+        expect_missing_price("200")
+        page.fill("#price", "0")
+        expect(results).to_contain_text("CA$0.00")
         visit(LENGTH)
         expect(page.locator("#price")).to_have_value("55")
 
     for case in [keyboard_and_shares, tool_links, materials, phone_landings, to_pricing, spool_chain,
-                 guide_example, examples, saved_currency, currency_prices, blank_price]:
+                 spool_example, explicit_prices, guide_example, examples, saved_currency, currency_prices, blank_price]:
         try:
             case()
         except AssertionError as e:
